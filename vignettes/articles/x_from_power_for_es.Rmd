@@ -1,6 +1,6 @@
 ---
 title: "Effect Size Given Desired Power"
-date: "2026-03-10"
+date: "2026-12-15"
 output:
   rmarkdown::html_vignette:
     options:
@@ -292,6 +292,14 @@ print this object:
 print(out,
       data_long = TRUE)
 #> 
+#> ============================= Package Information =============================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ============================== Model Information ==============================
 #> 
 #> ====== Model on Factors/Variables ======
@@ -303,6 +311,7 @@ print(out,
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ========== Population Values ==========
 #> 
@@ -369,7 +378,7 @@ print(out,
 #> 
 #> ================ <fit> ================
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -379,6 +388,10 @@ print(out,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 ```
@@ -533,6 +546,14 @@ This is the default printout:
 print(out,
       test_long = TRUE)
 #> 
+#> ============================= Package Information =============================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ============================== Model Information ==============================
 #> 
 #> ====== Model on Factors/Variables ======
@@ -544,6 +565,7 @@ print(out,
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ========== Population Values ==========
 #> 
@@ -589,7 +611,7 @@ print(out,
 #> 
 #> ================ <fit> ================
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -599,6 +621,10 @@ print(out,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 #> 
@@ -613,13 +639,13 @@ print(out,
 #> ====================== <test_indirect: x->m->y> ======================
 #> 
 #> Mean(s) across replication:
-#>    est  cilo  cihi   sig pvalue
-#>  0.145 0.036 0.273 0.820  0.050
+#>   test_label   est  cilo  cihi   sig pvalue
+#> 1    x->m->y 0.145 0.036 0.273 0.840  0.052
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 50 
-#> - Proportion of valid replications for rejection rate: 1.000
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 50 
+#> - Proportion of valid replications for rejection rate(s): 1.000
 ```
 
 The argument `test_long = TRUE` is added
@@ -705,6 +731,11 @@ out_es_a
 #> Call:
 #> x_from_power(object = out, x = "es", pop_es_name = "m~x", target_power = 0.8, 
 #>     final_nrep = 400, seed = 4567)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                          Setting
 #> Predictor(x):        Effect Size
@@ -715,7 +746,7 @@ out_es_a
 #> Level of confidence:      95.00%
 #> Target Power:              0.800
 #> 
-#> - Final Value of'm~x': 0.495
+#> - Final Value of'm~x': 0.488
 #> 
 #> - Final Estimated Power (CI): 0.797 [0.755, 0.834]
 #> 
@@ -726,7 +757,7 @@ The estimated value of *a* to have a power
 close to .80 power to detect the indirect effect
 (*ab*, with *b* equal to .30 in the population)
 by Monte Carlo interval is
-0.495. The estimated power
+0.488. The estimated power
 based on simulation is
 0.797.
 
@@ -735,10 +766,10 @@ size of 100, if the population value
 of *b* is medium (.30), the test has an
 approximate power of .80 when the population
 value of *a* is about
-0.495.
+0.488.
 The corresponding indirect effect is
 about
-0.149
+0.146
 
 To obtain a more detailed results for
 the search, we can use the `summary()`
@@ -763,7 +794,7 @@ summary(out_es_a)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (m~x): 0.495
+#> - Final Value (m~x): 0.488
 #> 
 #> - Final Estimated Power: 0.797 
 #> - Confidence Interval: [0.755; 0.834]
@@ -773,8 +804,8 @@ summary(out_es_a)
 #> === Technical Information ===
 #> 
 #> - Algorithm: power_curve 
-#> - The range of values explored: 0.469 to 0.520 
-#> - Time spent in the search: 1.165 mins 
+#> - The range of values explored: 0.467 to 0.532 
+#> - Time spent in the search: 1.424 mins 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -792,27 +823,27 @@ summary(out_es_a)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>        9.46       -16.35  
+#>       6.914      -11.253  
 #> 
 #> Degrees of Freedom: 1499 Total (i.e. Null);  1498 Residual
-#> Null Deviance:	    1482 
-#> Residual Deviance: 1468 	AIC: 1472
+#> Null Deviance:	    1479 
+#> Residual Deviance: 1469 	AIC: 1473
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>    par    es   est   p.v nrep reject r.cilo r.cihi
-#> 1  m~x 0.469 0.148 1.000  400  0.868  0.831  0.897
-#> 2  m~x 0.488 0.151 1.000   50  0.760  0.626  0.857
-#> 3  m~x 0.491 0.150 1.000  100  0.810  0.722  0.875
-#> 4  m~x 0.491 0.147 1.000   50  0.780  0.648  0.872
-#> 5  m~x 0.494 0.140 1.000   50  0.720  0.583  0.825
-#> 6  m~x 0.495 0.149 1.000  400  0.797  0.755  0.834
-#> 7  m~x 0.497 0.150 1.000   50  0.760  0.626  0.857
-#> 8  m~x 0.500 0.145 1.000   50  0.820  0.692  0.902
-#> 9  m~x 0.504 0.150 1.000  250  0.772  0.716  0.820
-#> 10 m~x 0.520 0.155 1.000  100  0.750  0.657  0.825
+#> 1  m~x 0.467 0.148 1.000  400  0.863  0.825  0.893
+#> 2  m~x 0.476 0.147 1.000   50  0.760  0.626  0.857
+#> 3  m~x 0.478 0.145 1.000  100  0.810  0.722  0.875
+#> 4  m~x 0.482 0.144 1.000   50  0.800  0.670  0.888
+#> 5  m~x 0.488 0.139 1.000   50  0.740  0.604  0.841
+#> 6  m~x 0.488 0.147 1.000  400  0.797  0.755  0.834
+#> 7  m~x 0.494 0.149 1.000   50  0.740  0.604  0.841
+#> 8  m~x 0.500 0.145 1.000   50  0.840  0.715  0.917
+#> 9  m~x 0.503 0.149 1.000  250  0.780  0.725  0.827
+#> 10 m~x 0.532 0.159 1.000  100  0.740  0.646  0.816
 #> Notes:
 #> - par: The parameter being varied.
 #> - es: The population value of 'par' in a trial.
@@ -895,16 +926,16 @@ The estimated value of *b* to have a power
 close to .80 power to detect the indirect effect
 (*ab*, with *a* equal to .30 in the population)
 by Monte Carlo interval is
-0.296. The estimated power
+0.298. The estimated power
 based on simulation is
-0.790.
+0.782.
 
 That is, given the model and a sample
 size of 100, if the population value
 of *a* is medium (.30), the test has an
 approximate power of .80 when the population
 value of *b* is about
-0.296.
+0.298.
 The corresponding indirect effect is
 about
 0.089,
@@ -933,18 +964,18 @@ summary(out_es_b)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (y~m): 0.296
+#> - Final Value (y~m): 0.298
 #> 
-#> - Final Estimated Power: 0.790 
-#> - Confidence Interval: [0.747; 0.827]
+#> - Final Estimated Power: 0.782 
+#> - Confidence Interval: [0.739; 0.820]
 #> - Level of confidence: 95.0%
 #> - Based on 400 replications.
 #> 
 #> === Technical Information ===
 #> 
 #> - Algorithm: power_curve 
-#> - The range of values explored: 0.293 to 0.344 
-#> - Time spent in the search: 1.156 mins 
+#> - The range of values explored: 0.286 to 0.311 
+#> - Time spent in the search: 1.4 mins 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -962,27 +993,27 @@ summary(out_es_b)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>      -4.666       20.241  
+#>      -9.172       35.204  
 #> 
 #> Degrees of Freedom: 1499 Total (i.e. Null);  1498 Residual
-#> Null Deviance:	    1414 
-#> Residual Deviance: 1401 	AIC: 1405
+#> Null Deviance:	    1493 
+#> Residual Deviance: 1480 	AIC: 1484
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>    par    es   est   p.v nrep reject r.cilo r.cihi
-#> 1  y~m 0.293 0.151 1.000   50  0.780  0.648  0.872
-#> 2  y~m 0.295 0.147 1.000   50  0.760  0.626  0.857
-#> 3  y~m 0.296 0.140 1.000   50  0.680  0.542  0.792
-#> 4  y~m 0.296 0.149 1.000  400  0.790  0.747  0.827
-#> 5  y~m 0.298 0.150 1.000   50  0.720  0.583  0.825
-#> 6  y~m 0.299 0.152 1.000  100  0.800  0.711  0.867
-#> 7  y~m 0.300 0.145 1.000   50  0.820  0.692  0.902
-#> 8  y~m 0.307 0.162 1.000  400  0.868  0.831  0.897
-#> 9  y~m 0.320 0.158 1.000  250  0.836  0.785  0.877
-#> 10 y~m 0.344 0.172 1.000  100  0.900  0.826  0.945
+#> 1  y~m 0.286 0.147 1.000   50  0.760  0.626  0.857
+#> 2  y~m 0.289 0.144 1.000   50  0.760  0.626  0.857
+#> 3  y~m 0.292 0.149 1.000  100  0.750  0.657  0.825
+#> 4  y~m 0.293 0.139 1.000   50  0.660  0.522  0.776
+#> 5  y~m 0.296 0.149 1.000   50  0.780  0.648  0.872
+#> 6  y~m 0.298 0.150 1.000  400  0.782  0.739  0.820
+#> 7  y~m 0.300 0.145 1.000   50  0.840  0.715  0.917
+#> 8  y~m 0.301 0.149 1.000  250  0.792  0.737  0.838
+#> 9  y~m 0.308 0.162 1.000  400  0.870  0.833  0.899
+#> 10 y~m 0.311 0.155 1.000  100  0.790  0.700  0.858
 #> Notes:
 #> - par: The parameter being varied.
 #> - es: The population value of 'par' in a trial.
@@ -999,7 +1030,7 @@ summary(out_es_b)
 
 It reports the 95% confidence interval
 of the estimated power,
-[0.747; 0.827].
+[0.739; 0.820].
 
 
 
