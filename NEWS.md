@@ -1,4 +1,4 @@
-# power4mome 0.2.1.34
+# power4mome 0.3.0
 
 ## New Features
 
