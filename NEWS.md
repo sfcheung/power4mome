@@ -2,6 +2,25 @@
 
 ## New Features
 
+### Population Model
+
+- Updated `ptable_pop()` and `sim_data()`
+  to process the keys `.beta_nil.` and
+  `.fm.` for specifying some forms of
+  model misspecifications
+  (e.g., nil paths actually not nil). Also
+  support multigroup models.
+  (0.2.1.13, 0.2.1.14)
+
+### Data Generation
+
+- Added `rig_rs()`, which can be used
+  in `x_fun` to generate correlated
+  nonnormal variables.
+  (0.2.1.9)
+
+### Model Fitting
+
 - Added support for estimating the power of SAM
   (structural-after-measurement) by
   `lavaan::sam()` if `manymome` 0.3.4.25
@@ -17,23 +36,7 @@
   model.
   (0.2.1.7)
 
-- Added `rig_rs()`, which can be used
-  in `x_fun` to generate correlated
-  nonnormal variables.
-  (0.2.1.9)
-
-- Added `test_fit_measure()` for estimating
-  the "rejection rate" based on a fit
-  measure.
-  (0.2.1.12)
-
-- Updated `ptable_pop()` and `sim_data()`
-  to process the keys `.beta_nil.` and
-  `.fm.` for specifying some forms of
-  model misspecifications
-  (e.g., nil paths actually not nil). Also
-  support multigroup models.
-  (0.2.1.13, 0.2.1.14)
+### Data Processors
 
 - If `process_data` used, `sim_data()`
   will store the preprocessing data.
@@ -43,25 +46,10 @@
   alongside those on the processed data.
   (0.2.1.15)
 
-- Updated to make updating `.fm.` work
-  in `power4test()` and `*_by_es()`.
-  (0.2.1.16)
-
-- Added `common_processe()`, a wrapper
+- Added `common_process()`, a wrapper
   of `ordinal_variables()`, `missing_values()`,
   and `scale_scores()`.
   (0.2.1.17, 0.2.1.19)
-
-- Updated `power4test()` to accept
-  a list of tests in `test_fun()`.
-  If set to a list of tests, it must be
-  a named list. The argument `test_args()`
-  must also be a named list.
-  (0.2.1.27)
-
-- Added `get_sim_fit()` to retrieve a fit
-  object from the output of `power4test()`.
-  (0.2.1.28)
 
 - Added the argument `var_patterns` to
   `missing_values()` to allow specifying
@@ -75,6 +63,32 @@
   missing patterns using attrition rate
   and the variables in each wave.
   (0.2.1.31)
+
+### Tests
+
+- Added `test_fit_measure()` for estimating
+  the "rejection rate" based on a fit
+  measure.
+  (0.2.1.12)
+
+### Power Estimation
+
+- Updated to make updating `.fm.` work
+  in `power4test()` and `*_by_es()`.
+  (0.2.1.16)
+
+- Updated `power4test()` to accept
+  a list of tests in `test_fun()`.
+  If set to a list of tests, it must be
+  a named list. The argument `test_args()`
+  must also be a named list.
+  (0.2.1.27)
+
+### Others
+
+- Added `get_sim_fit()` to retrieve a fit
+  object from the output of `power4test()`.
+  (0.2.1.28)
 
 - Added `plot_cut_pattern()` and
   `plot_all_cut_patterns()` for plotting
@@ -98,6 +112,12 @@
   returned.
   (0.2.1.6)
 
+- Updated `sim_data()` (and its helpers)
+  to store the measurement part of a
+  model separately, in case other function
+  need it.
+  (0.2.1.10)
+
 - Updated the argument `process_data`.
   The argument for the dataset does not
   have to be named. If not set and
@@ -106,12 +126,6 @@
   that the first argument will be treated
   as the dataset to be processed.
   (0.2.1.8)
-
-- Updated `sim_data()` (and its helpers)
-  to store the measurement part of a
-  model separately, in case other function
-  need it.
-  (0.2.1.10)
 
 - Updated `fit_model()` to allow the
   `map_names` to retrieve elements stored
