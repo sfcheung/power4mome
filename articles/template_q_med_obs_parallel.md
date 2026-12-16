@@ -206,6 +206,14 @@ out_power
 #> ========== power4test Results ==========
 #> 
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -218,6 +226,7 @@ out_power
 #> m2 ~ x
 #> m3 ~ x
 #> y ~ m1 + m2 + m3 + x
+#> 
 #> ====== Population Values ======
 #> 
 #> Regressions:
@@ -272,7 +281,7 @@ out_power
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -285,6 +294,11 @@ out_power
 #>   Test statistic                                 4.432
 #>   Degrees of freedom                                 3
 #>   P-value (Chi-square)                           0.218
+#>                                                       
+#>   Browne's residual (NT model-based) test             
+#>   Test statistic                                 4.414
+#>   Degrees of freedom                                 3
+#>   P-value (Chi-square)                           0.220
 #> 
 #> =========== <mc_out> ===========
 #> 
@@ -413,6 +427,11 @@ This is the printout, showing only the section from the output of
 
     #> ========== n_from_power Results ==========
     #> 
+    #> Packages Version:
+    #> - power4mome: 0.3.0
+    #> - lavaan: 0.7.4
+    #> - manymome: 0.3.8.3
+    #> - lmhelprs: 0.4.5.9
     #> 
     #>                                      Setting
     #> Predictor(x):                    Sample Size
@@ -423,17 +442,17 @@ This is the printout, showing only the section from the output of
     #> Level of confidence:                  95.00%
     #> Target Power:                          0.800
     #> 
-    #> - Final Value of Sample Size (n): 809
+    #> - Final Value of Sample Size (n): 782
     #> 
-    #> - Final Estimated Power (CI): 0.810 [0.792, 0.827]
+    #> - Final Estimated Power (CI): 0.800 [0.782, 0.817]
     #> 
     #> Call `summary()` for detailed results.
 
 In this example, the estimated sample size with power equal to (close
-to) the target level (0.80) is 809.
+to) the target level (0.80) is 782.
 
 Based on 2000 replications, determined by `final_rep`, the estimated
-power for 809 is 0.810, 95% confidence interval \[0.792, 0.827\].
+power for 782 is 0.800, 95% confidence interval \[0.782, 0.817\].
 
 ### How is Being “Close Enough” Defined
 
@@ -507,6 +526,11 @@ This is the printout, showing only the section from the output of
     #> n_region_from_power(object = `<hidden>`, target_power = 0.8, 
     #>     progress = TRUE, simulation_progress = NULL, max_trials = NULL, 
     #>     seed = 1234, algorithm = NULL)
+    #> Packages Version:
+    #> - power4mome: 0.3.0
+    #> - lavaan: 0.7.4
+    #> - manymome: 0.3.8.3
+    #> - lmhelprs: 0.4.5.9
     #> 
     #>                      Setting                                      
     #> Predictor(x)         Sample Size                                  
@@ -518,17 +542,17 @@ This is the printout, showing only the section from the output of
     #> Solution: 
     #> 
     #> Approximate region of sample sizes with power:
-    #> - not significantly different from 0.800: 727 to 839
-    #> - significantly lower than 0.800: 727
+    #> - not significantly different from 0.800: 741 to 839
+    #> - significantly lower than 0.800: 741
     #> - significantly higher than 0.800: 839
     #> 
     #> Confidence intervals of the estimated power:
-    #> - for the lower bound (727): [0.716, 0.785]
-    #> - for the upper bound (839): [0.807, 0.866]
+    #> - for the lower bound (741): [0.738, 0.805]
+    #> - for the upper bound (839): [0.782, 0.844]
     #> 
     #> Call `summary()` for detailed results.
 
-In this example, the range of the sample size is 727 to 839.
+In this example, the range of the sample size is 741 to 839.
 
 The large the `nrep`, the higher the precision and so the narrower this
 region. However, it will also take longer to run.

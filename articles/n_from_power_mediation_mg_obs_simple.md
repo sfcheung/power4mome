@@ -215,7 +215,7 @@ This is part of the output on the model fit to one set of data.
 
     #> ============ <fit> ============
     #> 
-    #> lavaan 0.6-21 ended normally after 1 iteration
+    #> lavaan 0.7-4 ended normally after 1 iteration
     #> 
     #>   Estimator                                         ML
     #>   Optimization method                           NLMINB
@@ -227,6 +227,13 @@ This is part of the output on the model fit to one set of data.
     #> 
     #> Model Test User Model:
     #>                                                       
+    #>   Test statistic                                 0.000
+    #>   Degrees of freedom                                 0
+    #>   Test statistic for each group:
+    #>     Group1                                       0.000
+    #>     Group2                                       0.000
+    #>                                                       
+    #>   Browne's residual (NT model-based) test             
     #>   Test statistic                                 0.000
     #>   Degrees of freedom                                 0
     #>   Test statistic for each group:
@@ -288,15 +295,20 @@ rejection_rates(out)
 #> [test]: test_cond_indirect_effects: x->m->y 
 #> [test_label]: x->m->y | Group2 - Group1 
 #>      est   p.v reject r.cilo r.cihi
-#> 1 -0.060 1.000  0.178  0.150  0.211
+#> 1 -0.060 1.000  0.193  0.164  0.227
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
 #> - reject: The proportion of 'significant' replications, that is, the
 #>   rejection rate. If the null hypothesis is true, this is the Type I
 #>   error rate. If the null hypothesis is false, this is the power.
+#> - Some or all values in 'reject' are estimated using the extrapolation
+#>   method by Boos and Zhang (2000).
 #> - r.cilo,r.cihi: The confidence interval of the rejection rate, based
 #>   on Wilson's (1927) method.
+#> - Wilson's (1927) method is used to approximate the confidence
+#>   intervals of the rejection rates estimated by the method of Boos and
+#>   Zhang (2000).
 #> - Refer to the tests for the meanings of other columns.
 ```
 

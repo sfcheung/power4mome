@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Oxygen_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Oxygen_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Sample Size Determination with Ordinal Variables: Latent Variable Models">
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">power4mome</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Sample Size Determination with Ordinal Variables: Latent Variable Models</h1>
             
-            <h4 data-toc-skip class="date">2026-03-17</h4>
+            <h4 data-toc-skip class="date">2026-12-16</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sfcheung/power4mome/blob/main/vignettes/articles/n_from_power_mediation_ordinal_lav_simple.Rmd" class="external-link"><code>vignettes/articles/n_from_power_mediation_ordinal_lav_simple.Rmd</code></a></small>
       <div class="d-none name"><code>n_from_power_mediation_ordinal_lav_simple.Rmd</code></div>
@@ -284,6 +284,8 @@ statistics, use <code>print</code> with
 <p>This is part of the output:</p>
 <pre><code><span><span class="co">#&gt; ==== Descriptive Statistics ====</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; -- Processed Data --</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;    vars      n mean   sd  skew kurtosis se</span></span>
 <span><span class="co">#&gt; x1    1 120000  1.5 0.50  0.00    -2.00  0</span></span>
 <span><span class="co">#&gt; x2    2 120000  1.5 0.50 -0.01    -2.00  0</span></span>
@@ -294,15 +296,32 @@ statistics, use <code>print</code> with
 <span><span class="co">#&gt; m3    7 120000  3.0 1.01 -0.01    -0.47  0</span></span>
 <span><span class="co">#&gt; y1    8 120000  1.5 0.50 -0.01    -2.00  0</span></span>
 <span><span class="co">#&gt; y2    9 120000  1.5 0.50  0.00    -2.00  0</span></span>
-<span><span class="co">#&gt; y3   10 120000  1.5 0.50  0.00    -2.00  0</span></span></code></pre>
+<span><span class="co">#&gt; y3   10 120000  1.5 0.50  0.00    -2.00  0</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; -- Original Data (Before Being Processed) --</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;    vars      n mean sd  skew kurtosis se</span></span>
+<span><span class="co">#&gt; x1    1 120000 0.00  1 -0.01     0.02  0</span></span>
+<span><span class="co">#&gt; x2    2 120000 0.01  1 -0.01     0.00  0</span></span>
+<span><span class="co">#&gt; x3    3 120000 0.00  1  0.01    -0.03  0</span></span>
+<span><span class="co">#&gt; x4    4 120000 0.00  1 -0.01     0.00  0</span></span>
+<span><span class="co">#&gt; m1    5 120000 0.00  1  0.00    -0.01  0</span></span>
+<span><span class="co">#&gt; m2    6 120000 0.00  1  0.00    -0.02  0</span></span>
+<span><span class="co">#&gt; m3    7 120000 0.00  1 -0.01    -0.01  0</span></span>
+<span><span class="co">#&gt; y1    8 120000 0.00  1  0.00     0.00  0</span></span>
+<span><span class="co">#&gt; y2    9 120000 0.00  1 -0.01    -0.01  0</span></span>
+<span><span class="co">#&gt; y3   10 120000 0.00  1  0.00     0.01  0</span></span></code></pre>
 <p>By default, values of 1, 2, … will be used for the categories. The
 values assigned does not matter when ordinal variable methods are used.
 For the estimation of power, the values also do not matter if the power
 of a method is invariant to linear transformation of the variables,
 which is usually the case for most common tests.</p>
-<p>If there are variables with 10 or few unique values, the response
+<p>If there are variables with 10 or fewer unique values, the response
 proportions are also printed:</p>
 <pre><code><span><span class="co">#&gt; ===== Response Proportions =====</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; -- Processed Data --</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; group: Single Group</span></span>
 <span><span class="co">#&gt;      1   2 miss</span></span>
@@ -377,7 +396,7 @@ arguments, as a named list, to the fit function, which is
 <p>This is part of the output:</p>
 <pre><code><span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 28 iterations</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 28 iterations</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                       DWLS</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -447,9 +466,9 @@ given a default level of significance of .05 (two-tailed). For example,
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rejection_rates.html">rejection_rates</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m-&gt;y </span></span>
 <span><span class="co">#&gt;     est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 0.105 0.988  0.543  0.503  0.583</span></span>
+<span><span class="co">#&gt; 1 0.105 0.988  0.514  0.474  0.554</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
 <span><span class="co">#&gt; - est: The mean of the estimates in a test across replications.</span></span>

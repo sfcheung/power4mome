@@ -129,7 +129,7 @@ out_power <- q_power_mediation_simple(
   nrep = 600,
   n = 80,
   R = 1000,
-  seed = 1234
+  seed = 2345
 )
 ```
 
@@ -179,6 +179,14 @@ out_power
 #> ========== power4test Results ==========
 #> 
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -188,6 +196,7 @@ out_power
 #> == Model on Variables/Indicators ==
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -233,7 +242,7 @@ out_power
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -243,6 +252,10 @@ out_power
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 #> 
@@ -257,20 +270,20 @@ out_power
 #> =============== <test_indirect: x->m->y> ===============
 #> 
 #> Mean(s) across replication:
-#>    est  cilo  cihi   sig pvalue
-#>  0.087 0.004 0.196 0.530  0.122
+#>   test_label   est  cilo  cihi   sig pvalue
+#> 1    x->m->y 0.089 0.006 0.199 0.550  0.100
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 600 
-#> - Proportion of valid replications for rejection rate: 1.000 
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 600 
+#> - Proportion of valid replications for rejection rate(s): 1.000 
 #> 
 #> ========== power4test Power ==========
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.087 1.000  0.530  0.490  0.570
+#> 1 0.089 1.000  0.550  0.510  0.589
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -291,8 +304,8 @@ The second section is the output of
 [`rejection_rates()`](https://sfcheung.github.io/power4mome/reference/rejection_rates.md),
 showing the power under the column `reject`.
 
-In this example, the power is about 0.53 for sample size 80, 95%
-confidence interval \[0.49, 0.57\].
+In this example, the power is about 0.55 for sample size 80, 95%
+confidence interval \[0.51, 0.59\].
 
 ## Find the Sample Size with the Target Power
 
@@ -323,7 +336,7 @@ out_n <- q_power_mediation_simple(
   R = 199,
   final_nrep = 2000,
   final_R = 2000,
-  seed = 1234,
+  seed = 2345,
   mode = "n"
 )
 ```
@@ -373,6 +386,11 @@ This is the printout, showing only the section from the output of
 
     #> ========== n_from_power Results ==========
     #> 
+    #> Packages Version:
+    #> - power4mome: 0.3.0
+    #> - lavaan: 0.7.4
+    #> - manymome: 0.3.8.3
+    #> - lmhelprs: 0.4.5.9
     #> 
     #>                                      Setting
     #> Predictor(x):                    Sample Size
@@ -383,17 +401,17 @@ This is the printout, showing only the section from the output of
     #> Level of confidence:                  95.00%
     #> Target Power:                          0.800
     #> 
-    #> - Final Value of Sample Size (n): 111
+    #> - Final Value of Sample Size (n): 110
     #> 
-    #> - Final Estimated Power (CI): 0.789 [0.771, 0.806]
+    #> - Final Estimated Power (CI): 0.791 [0.773, 0.809]
     #> 
     #> Call `summary()` for detailed results.
 
 In this example, the estimated sample size with power equal to (close
-to) the target level (0.80) is 111.
+to) the target level (0.80) is 110.
 
 Based on 2000 replications, determined by `final_rep`, the estimated
-power for 111 is 0.789, 95% confidence interval \[0.771, 0.806\].
+power for 110 is 0.791, 95% confidence interval \[0.773, 0.809\].
 
 ### How is Being “Close Enough” Defined
 
@@ -434,7 +452,7 @@ out_region <- q_power_mediation_simple(
   nrep = 600,
   n = 80,
   R = 1000,
-  seed = 1234,
+  seed = 2345,
   mode = "region"
 )
 ```
@@ -466,7 +484,12 @@ This is the printout, showing only the section from the output of
     #> Call:
     #> n_region_from_power(object = `<hidden>`, target_power = 0.8, 
     #>     progress = TRUE, simulation_progress = NULL, max_trials = NULL, 
-    #>     seed = 1234, algorithm = NULL)
+    #>     seed = 2345, algorithm = NULL)
+    #> Packages Version:
+    #> - power4mome: 0.3.0
+    #> - lavaan: 0.7.4
+    #> - manymome: 0.3.8.3
+    #> - lmhelprs: 0.4.5.9
     #> 
     #>                      Setting                                      
     #> Predictor(x)         Sample Size                                  
@@ -478,17 +501,17 @@ This is the printout, showing only the section from the output of
     #> Solution: 
     #> 
     #> Approximate region of sample sizes with power:
-    #> - not significantly different from 0.800: 111 to 121
-    #> - significantly lower than 0.800: 111
-    #> - significantly higher than 0.800: 121
+    #> - not significantly different from 0.800: 107 to 116
+    #> - significantly lower than 0.800: 107
+    #> - significantly higher than 0.800: 116
     #> 
     #> Confidence intervals of the estimated power:
-    #> - for the lower bound (111): [0.752, 0.818]
-    #> - for the upper bound (121): [0.782, 0.844]
+    #> - for the lower bound (107): [0.724, 0.792]
+    #> - for the upper bound (116): [0.785, 0.847]
     #> 
     #> Call `summary()` for detailed results.
 
-In this example, the range of the sample size is 111 to 121.
+In this example, the range of the sample size is 107 to 116.
 
 The large the `nrep`, the higher the precision and so the narrower this
 region. However, it will also take longer to run.

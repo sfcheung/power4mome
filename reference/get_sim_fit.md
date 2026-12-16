@@ -99,7 +99,7 @@ out <- power4test(nrep = 2,
 #> Do the test(s): test_parameters: CIs (pars: m~x) 
 
 get_sim_fit(out)
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB

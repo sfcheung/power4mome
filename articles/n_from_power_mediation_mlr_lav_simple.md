@@ -330,7 +330,7 @@ This is part of the output:
 
     #> ============ <fit> ============
     #> 
-    #> lavaan 0.6-21 ended normally after 30 iterations
+    #> lavaan 0.7-4 ended normally after 30 iterations
     #> 
     #>   Estimator                                         ML
     #>   Optimization method                           NLMINB
@@ -394,9 +394,9 @@ The rejection rate (power) for this example can be found by
 
 rejection_rates(out)
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.098 0.993  0.244  0.212  0.281
+#> 1 0.098 0.993  0.242  0.209  0.278
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.

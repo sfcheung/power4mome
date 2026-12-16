@@ -185,6 +185,14 @@ The results:
 print(out,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -206,6 +214,7 @@ print(out,
 #> m3 =~ m31 + m32 + m33 + m34
 #> y =~ y1 + y2 + y3
 #> x =~ x1 + x2 + x3
+#> 
 #> ====== Population Values ======
 #> 
 #> Regressions:
@@ -351,7 +360,7 @@ print(out,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 34 iterations
+#> lavaan 0.7-4 ended normally after 34 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -364,6 +373,11 @@ print(out,
 #>   Test statistic                               108.973
 #>   Degrees of freedom                               109
 #>   P-value (Chi-square)                           0.483
+#>                                                       
+#>   Browne's residual (NT model-based) test             
+#>   Test statistic                               102.821
+#>   Degrees of freedom                               109
+#>   P-value (Chi-square)                           0.649
 #> 
 #> =========== <mc_out> ===========
 #> 
@@ -376,18 +390,18 @@ print(out,
 #> ========== <test_indirect: x->m1->m2->m3->y> ==========
 #> 
 #> Mean(s) across replication:
-#>    est  cilo  cihi   sig pvalue
-#>  0.040 0.001 0.102 0.628  0.082
+#>         test_label   est  cilo  cihi   sig pvalue
+#> 1 x->m1->m2->m3->y 0.040 0.001 0.102 0.623  0.082
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 600 
-#> - Proportion of valid replications for rejection rate: 1.000
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 600 
+#> - Proportion of valid replications for rejection rate(s): 1.000
 rejection_rates(out)
 #> [test]: test_indirect: x->m1->m2->m3->y 
-#> [test_label]: Test 
+#> [test_label]: x->m1->m2->m3->y 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.040 1.000  0.628  0.589  0.666
+#> 1 0.040 1.000  0.623  0.584  0.661
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -460,6 +474,11 @@ The results:
 n_power_region
 #> Call:
 #> n_region_from_power(object = out, seed = 1357)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                      Setting                                      
 #> Predictor(x)         Sample Size                                  
@@ -471,13 +490,13 @@ n_power_region
 #> Solution: 
 #> 
 #> Approximate region of sample sizes with power:
-#> - not significantly different from 0.800: 228 to 289
-#> - significantly lower than 0.800: 228
-#> - significantly higher than 0.800: 289
+#> - not significantly different from 0.800: 253 to 299
+#> - significantly lower than 0.800: 253
+#> - significantly higher than 0.800: 299
 #> 
 #> Confidence intervals of the estimated power:
-#> - for the lower bound (228): [0.712, 0.781]
-#> - for the upper bound (289): [0.812, 0.870]
+#> - for the lower bound (253): [0.735, 0.802]
+#> - for the upper bound (299): [0.814, 0.872]
 #> 
 #> Call `summary()` for detailed results.
 
@@ -492,12 +511,12 @@ Power Curve
 
 As shown above, approximately:
 
-- sample sizes lower than 228 have power significantly lower than .80,
+- sample sizes lower than 253 have power significantly lower than .80,
   and
 
-- sample sizes higher than 289 have power significantly higher than .80.
+- sample sizes higher than 299 have power significantly higher than .80.
 
-In other words, sample sizes between 228 and 289 have power not
+In other words, sample sizes between 253 and 299 have power not
 significantly different from .80.
 
 If necessary, detailed results can be printed by
@@ -525,10 +544,10 @@ summary(n_power_region)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 228
+#> - Final Value (Sample Size): 253
 #> 
-#> - Final Estimated Power: 0.748 
-#> - Confidence Interval: [0.712; 0.781]
+#> - Final Estimated Power: 0.770 
+#> - Confidence Interval: [0.735; 0.802]
 #> - Level of confidence: 95.0%
 #> - Based on 600 replications.
 #> 
@@ -536,8 +555,8 @@ summary(n_power_region)
 #> 
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
-#> - The range of values explored: 200 to 255 
-#> - Time spent in the search: 1.392 mins 
+#> - The range of values explored: 200 to 257 
+#> - Time spent in the search: 3.493 mins 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -555,20 +574,22 @@ summary(n_power_region)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -2.75160      0.01653  
+#>    -2.19168      0.01339  
 #> 
-#> Degrees of Freedom: 1799 Total (i.e. Null);  1798 Residual
-#> Null Deviance:       2110 
-#> Residual Deviance: 2062  AIC: 2066
+#> Degrees of Freedom: 2999 Total (i.e. Null);  2998 Residual
+#> Null Deviance:       3535 
+#> Residual Deviance: 3486  AIC: 3490
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m1->m2->m3->y 
-#> [test_label]: Test 
+#> [test_label]: x->m1->m2->m3->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1 200 0.040 1.000  0.628  0.589  0.666
-#> 2 228 0.040 1.000  0.748  0.712  0.781
-#> 3 255 0.040 1.000  0.805  0.771  0.835
+#> 1 200 0.040 1.000  0.623  0.584  0.661
+#> 2 229 0.039 1.000  0.707  0.669  0.742
+#> 3 246 0.039 1.000  0.725  0.688  0.759
+#> 4 253 0.038 1.000  0.770  0.735  0.802
+#> 5 257 0.039 1.000  0.795  0.761  0.825
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
@@ -599,10 +620,10 @@ summary(n_power_region)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 289
+#> - Final Value (Sample Size): 299
 #> 
-#> - Final Estimated Power: 0.843 
-#> - Confidence Interval: [0.812; 0.870]
+#> - Final Estimated Power: 0.845 
+#> - Confidence Interval: [0.814; 0.872]
 #> - Level of confidence: 95.0%
 #> - Based on 600 replications.
 #> 
@@ -610,11 +631,11 @@ summary(n_power_region)
 #> 
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
-#> - The range of values explored: 137 to 534 
-#> - Time spent in the search: 4.456 mins 
+#> - The range of values explored: 200 to 426 
+#> - Time spent in the search: 3.484 mins 
 #> - The final crude model for the power-predictor relation:
 #> 
-#> Model Type: Nonlinear Regression Model 
+#> Model Type: Logistic Regression 
 #> 
 #> Call:
 #> power_curve(object = by_x_1, formula = power_model, start = power_curve_start, 
@@ -624,29 +645,31 @@ summary(n_power_region)
 #> Predictor: n (Sample Size)
 #> 
 #> Model:
-#> Nonlinear regression model
-#>   model: reject ~ 1 - I(exp((a - x)/b))
-#>    data: "(Omitted)"
-#>     a     b 
-#>  94.6 103.3 
-#>  residual sum-of-squares: 0.8086
 #> 
-#> Algorithm "port", convergence message: both X-convergence and relative convergence (5)
+#> Call:  stats::glm(formula = reject ~ x, family = "binomial", data = reject1)
+#> 
+#> Coefficients:
+#> (Intercept)            x  
+#>    -1.88432      0.01206  
+#> 
+#> Degrees of Freedom: 5399 Total (i.e. Null);  5398 Residual
+#> Null Deviance:       5505 
+#> Residual Deviance: 5162  AIC: 5166
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m1->m2->m3->y 
-#> [test_label]: Test 
+#> [test_label]: x->m1->m2->m3->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1 137 0.041 1.000  0.337  0.300  0.375
-#> 2 200 0.040 1.000  0.628  0.589  0.666
-#> 3 228 0.040 1.000  0.748  0.712  0.781
-#> 4 255 0.040 1.000  0.805  0.771  0.835
-#> 5 260 0.039 1.000  0.785  0.750  0.816
-#> 6 265 0.039 1.000  0.795  0.761  0.825
-#> 7 289 0.039 1.000  0.843  0.812  0.870
-#> 8 338 0.038 1.000  0.908  0.883  0.929
-#> 9 534 0.038 1.000  0.980  0.965  0.989
+#> 1 200 0.040 1.000  0.623  0.584  0.661
+#> 2 229 0.039 1.000  0.707  0.669  0.742
+#> 3 246 0.039 1.000  0.725  0.688  0.759
+#> 4 253 0.038 1.000  0.770  0.735  0.802
+#> 5 257 0.039 1.000  0.795  0.761  0.825
+#> 6 271 0.039 1.000  0.805  0.771  0.835
+#> 7 299 0.038 1.000  0.845  0.814  0.872
+#> 8 349 0.038 1.000  0.905  0.879  0.926
+#> 9 426 0.039 1.000  0.963  0.945  0.976
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.

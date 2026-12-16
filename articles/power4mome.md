@@ -178,6 +178,14 @@ The population values can be shown by printing this object:
 
 out
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -189,6 +197,7 @@ out
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -233,7 +242,7 @@ out
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -243,6 +252,10 @@ out
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 ```
@@ -268,6 +281,14 @@ If necessary, we can check the data generation by adding
 print(out,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -279,6 +300,7 @@ print(out,
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -345,7 +367,7 @@ print(out,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -355,6 +377,10 @@ print(out,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 ```
@@ -446,6 +472,14 @@ This is the default printout:
 
 out
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -457,6 +491,7 @@ out
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -502,7 +537,7 @@ out
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -512,6 +547,10 @@ out
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 #> 
@@ -526,13 +565,13 @@ out
 #> =============== <test_indirect: x->m->y> ===============
 #> 
 #> Mean(s) across replication:
-#>    est   cilo  cihi   sig pvalue
-#>  0.152 -0.009 0.347 0.468  0.166
+#>   test_label   est   cilo  cihi   sig pvalue
+#> 1    x->m->y 0.152 -0.009 0.347 0.472  0.166
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 400 
-#> - Proportion of valid replications for rejection rate: 1.000
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 400 
+#> - Proportion of valid replications for rejection rate(s): 1.000
 ```
 
 The summary of the test:
@@ -540,13 +579,13 @@ The summary of the test:
     #> =============== <test_indirect: x->m->y> ===============
     #> 
     #> Mean(s) across replication:
-    #>    est   cilo  cihi   sig pvalue
-    #>  0.152 -0.009 0.347 0.468  0.166
+    #>   test_label   est   cilo  cihi   sig pvalue
+    #> 1    x->m->y 0.152 -0.009 0.347 0.472  0.166
     #> 
-    #> - The value 'sig' is the rejection rate.
-    #> - If the null hypothesis is false, this is the power.
-    #> - Number of valid replications for rejection rate: 400 
-    #> - Proportion of valid replications for rejection rate: 1.000
+    #> - The column 'sig' shows the rejection rates.
+    #> - If the null hypothesis is false, the rate is the power.
+    #> - Number of valid replications for rejection rate(s): 400 
+    #> - Proportion of valid replications for rejection rate(s): 1.000
 
 The mean of the estimates across all the replications is 0.152, close to
 the population value.
@@ -565,9 +604,9 @@ also be retrieved by
 out_power <- rejection_rates(out)
 out_power
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.152 1.000  0.468  0.419  0.516
+#> 1 0.152 1.000  0.472  0.424  0.521
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -580,7 +619,7 @@ out_power
 ```
 
 In the example above, the estimated power of the test of the indirect
-effect, conducted by Monte Carlo confidence intervals, is 0.468, under
+effect, conducted by Monte Carlo confidence intervals, is 0.472, under
 the column `reject`.
 
 `p.v` is the proportion of valid results across replications. `1.000`
@@ -588,8 +627,8 @@ means that the test conducted normally in all replications.
 
 By default, the 95% confidence interval of the rejection rate (power)
 based on normal approximation is also printed, under the column `r.cilo`
-and `r.cihi`. In this example, the 95% confidence interval is \[0.419;
-0.516\].
+and `r.cihi`. In this example, the 95% confidence interval is \[0.424;
+0.521\].
 
 ## Moderation
 
@@ -660,6 +699,14 @@ out2 <- power4test(nrep = 2,
 print(out2,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -669,6 +716,7 @@ print(out2,
 #> == Model on Variables/Indicators ==
 #> 
 #> y ~ x + w + x:w + control
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -718,6 +766,8 @@ print(out2,
 #>  Path: x -> y
 #>  Conditional on moderator(s): w
 #>  Moderator(s) represented by: w
+#>  Computation Formula:
+#>    (b.y~x + (b.x:w)*(w))
 #> 
 #>       [w] (w)    ind
 #> 1 M+1.0SD   1  0.250
@@ -725,13 +775,17 @@ print(out2,
 #> 3 M-1.0SD  -1 -0.050
 #> 
 #>  - The 'ind' column shows the conditional effects.
-#>  
+#>   - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
+#> 
 #> 
 #> == Conditional effects ==
 #> 
 #>  Path: w -> y
 #>  Conditional on moderator(s): x
 #>  Moderator(s) represented by: x
+#>  Computation Formula:
+#>    (b.y~w + (b.x:w)*(x))
 #> 
 #>       [x] (x)    ind
 #> 1 M+1.0SD   1  0.250
@@ -739,7 +793,9 @@ print(out2,
 #> 3 M-1.0SD  -1 -0.050
 #> 
 #>  - The 'ind' column shows the conditional effects.
-#>  
+#>   - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
+#> 
 #> 
 #> ======================= Data Information =======================
 #> 
@@ -778,7 +834,7 @@ print(out2,
 #>     x:w               0.002
 #>     control           0.101
 #>   w ~~                     
-#>     x:w              -0.004
+#>     x:w              -0.005
 #>     control           0.001
 #>   x:w ~~                   
 #>     control           0.004
@@ -792,7 +848,7 @@ print(out2,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -802,6 +858,10 @@ print(out2,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 ```
@@ -934,6 +994,14 @@ out3 <- power4test(nrep = 2,
 print(out3,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -945,6 +1013,7 @@ print(out3,
 #> 
 #> m ~ x + w + x:w
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -969,7 +1038,7 @@ print(out3,
 #> Variances:
 #>                    Population
 #>    .m                 0.898  
-#>    .y                 0.881  
+#>    .y                 0.882  
 #>     x                 1.000  
 #>     w                 1.000  
 #>     x:w               1.000  
@@ -992,6 +1061,8 @@ print(out3,
 #>  Path: x -> m -> y
 #>  Conditional on moderator(s): w
 #>  Moderator(s) represented by: w
+#>  Computation Formula:
+#>    (b.m~x + (b.x:w)*(w))*(b.y~m)
 #> 
 #>       [w] (w)   ind   m~x   y~m
 #> 1 M+1.0SD   1 0.105 0.350 0.300
@@ -1001,6 +1072,8 @@ print(out3,
 #>  - The 'ind' column shows the conditional indirect effects.
 #>  - 'm~x','y~m' is/are the path coefficient(s) along the path conditional
 #>    on the moderator(s).
+#>  - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
 #> 
 #> 
 #> == Conditional indirect effects ==
@@ -1008,6 +1081,8 @@ print(out3,
 #>  Path: w -> m -> y
 #>  Conditional on moderator(s): x
 #>  Moderator(s) represented by: x
+#>  Computation Formula:
+#>    (b.m~w + (b.x:w)*(x))*(b.y~m)
 #> 
 #>       [x] (x)   ind   m~w   y~m
 #> 1 M+1.0SD   1 0.045 0.150 0.300
@@ -1017,6 +1092,8 @@ print(out3,
 #>  - The 'ind' column shows the conditional indirect effects.
 #>  - 'm~w','y~m' is/are the path coefficient(s) along the path conditional
 #>    on the moderator(s).
+#>  - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
 #> 
 #> 
 #> ======================= Data Information =======================
@@ -1055,9 +1132,9 @@ print(out3,
 #>                     est.std
 #>   x ~~                     
 #>     w                 0.003
-#>     x:w              -0.001
+#>     x:w              -0.004
 #>   w ~~                     
-#>     x:w               0.008
+#>     x:w               0.007
 #> 
 #> 
 #> ==================== Extra Element(s) Found ====================
@@ -1068,7 +1145,7 @@ print(out3,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -1078,6 +1155,11 @@ print(out3,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.007
+#>   Degrees of freedom                                 2
+#>   P-value (Chi-square)                           0.997
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.007
 #>   Degrees of freedom                                 2
 #>   P-value (Chi-square)                           0.997
@@ -1139,9 +1221,9 @@ again to estimate the power:
 out3_power <- rejection_rates(out3)
 out3_power
 #> [test]: test_index_of_mome: x->m->y, moderated by w 
-#> [test_label]: Test 
+#> [test_label]: x->m->y, moderated by w 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.016 1.000  0.055  0.037  0.082
+#> 1 0.016 1.000  0.052  0.035  0.079
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -1154,8 +1236,8 @@ out3_power
 ```
 
 The estimated power of the test of moderated mediation effect, conducted
-by a test of the index of moderated mediation, is 0.055, 95% confidence
-interval \[0.037; 0.082\].
+by a test of the index of moderated mediation, is 0.052, 95% confidence
+interval \[0.035; 0.079\].
 
 Unlike the previous example on moderation tested by regression,
 estimating the power of Monte Carlo confidence intervals is

@@ -43,6 +43,14 @@ out <- power4test(nrep = 2,
 print(out,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -54,6 +62,7 @@ print(out,
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -120,7 +129,7 @@ print(out,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -130,6 +139,10 @@ print(out,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 ```
@@ -156,6 +169,14 @@ out <- power4test(nrep = 200,
 print(out,
       test_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -167,6 +188,7 @@ print(out,
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -212,7 +234,7 @@ print(out,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -222,6 +244,10 @@ print(out,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 #> 
@@ -236,15 +262,13 @@ print(out,
 #> =============== <test_indirect: x->m->y> ===============
 #> 
 #> Mean(s) across replication:
-#>    est cilo cihi   sig pvalue       R  nlt0 alpha bz_39 bz_79 bz_119 bz_159
-#>  0.151  NaN  NaN 0.881  0.029 199.000 2.975 0.050 0.818 0.848  0.857  0.862
-#>  bz_199
-#>   0.875
+#>   test_label   est cilo cihi   sig pvalue       R  nlt0 alpha
+#> 1    x->m->y 0.151  NaN  NaN 0.881  0.029 199.000 2.975 0.050
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 200 
-#> - Proportion of valid replications for rejection rate: 1.000
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 200 
+#> - Proportion of valid replications for rejection rate(s): 1.000
 ```
 
 ``` r
@@ -260,6 +284,11 @@ out_n
 #> Call:
 #> power4mome::x_from_power(object = out, x = "n", what = "ub", 
 #>     goal = "close_enough", final_nrep = 200, final_R = 199, seed = 4567)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                           Setting
 #> Predictor(x):         Sample Size
@@ -270,9 +299,9 @@ out_n
 #> Level of confidence:       95.00%
 #> Target Power:               0.800
 #> 
-#> - Final Value of Sample Size (n): 75
+#> - Final Value of Sample Size (n): 70
 #> 
-#> - Final Estimated Power (CI): 0.744 [0.680, 0.800]
+#> - Final Estimated Power (CI): 0.734 [0.670, 0.791]
 #> 
 #> Call `summary()` for detailed results.
 ```
@@ -295,10 +324,10 @@ summary(out_n)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 75
+#> - Final Value (Sample Size): 70
 #> 
-#> - Final Estimated Power: 0.744 
-#> - Confidence Interval: [0.680; 0.800]
+#> - Final Estimated Power: 0.734 
+#> - Confidence Interval: [0.670; 0.791]
 #> - Level of confidence: 95.0%
 #> - Based on 200 replications.
 #> 
@@ -307,7 +336,7 @@ summary(out_n)
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
 #> - The range of values explored: 50 to 100 
-#> - Time spent in the search: 6.921 secs 
+#> - Time spent in the search: 24.62 secs 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -325,20 +354,22 @@ summary(out_n)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -0.92158      0.02815  
+#>    -1.13688      0.03174  
 #> 
-#> Degrees of Freedom: 599 Total (i.e. Null);  598 Residual
-#> Null Deviance:       672.6 
-#> Residual Deviance: 638.3     AIC: 642.3
+#> Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
+#> Null Deviance:       1131 
+#> Residual Deviance: 1088  AIC: 1092
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.158 1.000  0.630  0.561  0.694
-#> 2  75 0.149 1.000  0.744  0.680  0.800
-#> 3 100 0.151 1.000  0.881  0.828  0.918
+#> 1  50 0.158 1.000  0.627  0.556  0.689
+#> 2  65 0.141 1.000  0.675  0.607  0.736
+#> 3  70 0.149 1.000  0.734  0.670  0.791
+#> 4  75 0.152 1.000  0.818  0.761  0.867
+#> 5 100 0.151 1.000  0.881  0.828  0.918
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
@@ -373,6 +404,11 @@ out_n_lb
 #> Call:
 #> power4mome::x_from_power(object = out, x = "n", what = "lb", 
 #>     goal = "close_enough", final_nrep = 200, final_R = 199, seed = 2345)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                           Setting
 #> Predictor(x):         Sample Size
@@ -383,9 +419,9 @@ out_n_lb
 #> Level of confidence:       95.00%
 #> Target Power:               0.800
 #> 
-#> - Final Value of Sample Size (n): 96
+#> - Final Value of Sample Size (n): 95
 #> 
-#> - Final Estimated Power (CI): 0.853 [0.800, 0.897]
+#> - Final Estimated Power (CI): 0.845 [0.788, 0.889]
 #> 
 #> Call `summary()` for detailed results.
 ```
@@ -408,10 +444,10 @@ summary(out_n_lb)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 96
+#> - Final Value (Sample Size): 95
 #> 
-#> - Final Estimated Power: 0.853 
-#> - Confidence Interval: [0.800; 0.897]
+#> - Final Estimated Power: 0.845 
+#> - Confidence Interval: [0.788; 0.889]
 #> - Level of confidence: 95.0%
 #> - Based on 200 replications.
 #> 
@@ -420,7 +456,7 @@ summary(out_n_lb)
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
 #> - The range of values explored: 50 to 100 
-#> - Time spent in the search: 14.2 secs 
+#> - Time spent in the search: 24.3 secs 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -438,21 +474,21 @@ summary(out_n_lb)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -1.01426      0.02904  
+#>    -1.09534      0.03023  
 #> 
 #> Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
-#> Null Deviance:       1041 
-#> Residual Deviance: 989.9     AIC: 993.9
+#> Null Deviance:       1038 
+#> Residual Deviance: 984   AIC: 988
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.154 1.000  0.601  0.531  0.665
-#> 2  75 0.147 1.000  0.790  0.728  0.841
-#> 3  90 0.145 1.000  0.800  0.739  0.850
-#> 4  96 0.148 1.000  0.853  0.800  0.897
+#> 1  50 0.154 1.000  0.597  0.526  0.661
+#> 2  75 0.151 1.000  0.783  0.723  0.836
+#> 3  90 0.150 1.000  0.823  0.766  0.871
+#> 4  95 0.148 1.000  0.845  0.788  0.889
 #> 5 100 0.151 1.000  0.881  0.828  0.918
 #> Notes:
 #> - n: The sample size in a trial.
@@ -510,15 +546,15 @@ n_power_region <- n_region_from_power(out,
 #> Update the test(s):
 #> Update test_indirect: x->m->y :
 #> 
-#> Estimated power at 50: 0.589, 95.0% confidence interval: [0.521,0.656]
+#> Estimated power at 50: 0.586, 95.0% confidence interval: [0.516,0.651]
 #> 
 #> Initial interval: [50, 100] 
 #> 
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
+#> 1  50 0.150 1.000  0.586  0.516  0.651
 #> 2 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> 
@@ -537,13 +573,13 @@ n_power_region <- n_region_from_power(out,
 #> Update the test(s):
 #> Update test_indirect: x->m->y :
 #> 
-#> Estimated power at 75: 0.796, 95.0% confidence interval: [0.734,0.845]
+#> Estimated power at 75: 0.786, 95.0% confidence interval: [0.723,0.836]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  75 0.153 1.000  0.796  0.734  0.845
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  75 0.153 1.000  0.786  0.723  0.836
 #> 3 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> New interval: [50, 75] 
@@ -561,157 +597,58 @@ n_power_region <- n_region_from_power(out,
 #> Update the test(s):
 #> Update test_indirect: x->m->y :
 #> 
-#> Estimated power at 67: 0.705, 95.0% confidence interval: [0.638,0.764]
+#> Estimated power at 67: 0.684, 95.0% confidence interval: [0.618,0.745]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  67 0.149 1.000  0.705  0.638  0.764
-#> 3  75 0.153 1.000  0.796  0.734  0.845
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  75 0.153 1.000  0.786  0.723  0.836
 #> 4 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> New interval: [67, 75] 
 #> Power curve used to find the next x ...
-#> Updated x: 71 
+#> Updated x: 72 
 #> 
 #> Iteration # 3 
 #> 
-#> Try x = 71 
+#> Try x = 72 
 #> 
-#> Updating the simulation for sample size: 71 
+#> Updating the simulation for sample size: 72 
 #> Re-simulate the data:
 #> Fit the model(s):
 #> Generate Monte Carlo estimates:
 #> Update the test(s):
 #> Update test_indirect: x->m->y :
 #> 
-#> Estimated power at 71: 0.790, 95.0% confidence interval: [0.728,0.841]
+#> Estimated power at 72: 0.727, 95.0% confidence interval: [0.659,0.782]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  67 0.149 1.000  0.705  0.638  0.764
-#> 3  71 0.156 1.000  0.790  0.728  0.841
-#> 4  75 0.153 1.000  0.796  0.734  0.845
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  72 0.146 1.000  0.727  0.659  0.782
+#> 4  75 0.153 1.000  0.786  0.723  0.836
 #> 5 100 0.151 1.000  0.881  0.828  0.918
-#> 
-#> New interval: [67, 71] 
-#> Power curve used to find the next x ...
-#> Updated x: 69 
-#> 
-#> Iteration # 4 
-#> 
-#> Try x = 69 
-#> 
-#> Updating the simulation for sample size: 69 
-#> Re-simulate the data:
-#> Fit the model(s):
-#> Generate Monte Carlo estimates:
-#> Update the test(s):
-#> Update test_indirect: x->m->y :
-#> 
-#> Estimated power at 69: 0.693, 95.0% confidence interval: [0.628,0.755]
-#> - Rejection Rates:
-#> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
-#>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  67 0.149 1.000  0.705  0.638  0.764
-#> 3  69 0.146 1.000  0.693  0.628  0.755
-#> 4  71 0.156 1.000  0.790  0.728  0.841
-#> 5  75 0.153 1.000  0.796  0.734  0.845
-#> 6 100 0.151 1.000  0.881  0.828  0.918
-#> 
-#> Current interval:  [69, 71] 
-#> - Interval too narrow. Extend it ... 
-#> 
-#> 
-#> == Enter extending interval ...
-#> Current interval: [69, 71] 
-#> Interval above the solution. Extend the lower bound ...
-#> 
-#> Try x = 63 
-#> 
-#> Updating the simulation for sample size: 63 
-#> Re-simulate the data:
-#> Fit the model(s):
-#> Generate Monte Carlo estimates:
-#> Update the test(s):
-#> Update test_indirect: x->m->y :
-#> 
-#> Estimated power at 63: 0.610, 95.0% confidence interval: [0.541,0.675]
-#> 
-#> (Extending the interval) Iteration: 1 
-#> New interval: [63, 69] 
-#> 
-#> Try x = 93 
-#> 
-#> Updating the simulation for sample size: 93 
-#> Re-simulate the data:
-#> Fit the model(s):
-#> Generate Monte Carlo estimates:
-#> Update the test(s):
-#> Update test_indirect: x->m->y :
-#> 
-#> Estimated power at 93: 0.814, 95.0% confidence interval: [0.755,0.863]
-#> 
-#> (Extending the interval) Iteration: 2 
-#> New interval: [69, 93] 
-#> Interval OK.
-#> Final extended interval: [69, 93] 
-#> == Exit extending interval ...
-#> New interval: [69, 93] 
-#> Power curve used to find the next x ...
-#> Updated x: 77 
-#> 
-#> Iteration # 5 
-#> 
-#> Try x = 77 
-#> 
-#> Updating the simulation for sample size: 77 
-#> Re-simulate the data:
-#> Fit the model(s):
-#> Generate Monte Carlo estimates:
-#> Update the test(s):
-#> Update test_indirect: x->m->y :
-#> 
-#> Estimated power at 77: 0.762, 95.0% confidence interval: [0.696,0.814]
-#> - Rejection Rates:
-#> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
-#>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  63 0.146 1.000  0.610  0.541  0.675
-#> 3  67 0.149 1.000  0.705  0.638  0.764
-#> 4  69 0.146 1.000  0.693  0.628  0.755
-#> 5  71 0.156 1.000  0.790  0.728  0.841
-#> 6  75 0.153 1.000  0.796  0.734  0.845
-#> 7  77 0.142 1.000  0.762  0.696  0.814
-#> 8  93 0.151 1.000  0.814  0.755  0.863
-#> 9 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> - 'nls()' estimation skipped when less than 4 values of predictor examined.
 #> Solution found.
 #> 
 #> ========== Final Stage ==========
 #> 
-#> - Start at 2026-03-10 20:25:10 
+#> - Start at 2026-12-15 20:44:05 
 #> - Rejection Rates:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  63 0.146 1.000  0.610  0.541  0.675
-#> 3  67 0.149 1.000  0.705  0.638  0.764
-#> 4  69 0.146 1.000  0.693  0.628  0.755
-#> 5  71 0.156 1.000  0.790  0.728  0.841
-#> 6  75 0.153 1.000  0.796  0.734  0.845
-#> 7  77 0.142 1.000  0.762  0.696  0.814
-#> 8  93 0.151 1.000  0.814  0.755  0.863
-#> 9 100 0.151 1.000  0.881  0.828  0.918
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  72 0.146 1.000  0.727  0.659  0.782
+#> 4  75 0.153 1.000  0.786  0.723  0.836
+#> 5 100 0.151 1.000  0.881  0.828  0.918
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
@@ -738,17 +675,17 @@ n_power_region <- n_region_from_power(out,
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -1.29076      0.03214  
+#>    -1.37535      0.03362  
 #> 
-#> Degrees of Freedom: 1799 Total (i.e. Null);  1798 Residual
-#> Null Deviance:       2071 
-#> Residual Deviance: 2006  AIC: 2010
+#> Degrees of Freedom: 999 Total (i.e. Null);  998 Residual
+#> Null Deviance:       1163 
+#> Residual Deviance: 1112  AIC: 1116
 #> 
 #> 
-#> - Final Value: 77 
+#> - Final Value: 72 
 #> 
-#> - Final Estimated Power: 0.7621 
-#> - Confidence Interval: [0.6963; 0.8139]
+#> - Final Estimated Power: 0.7266 
+#> - Confidence Interval: [0.6593; 0.7822]
 #> - CI Level: 95.00%
 #> 
 #> =========== Phase 2: Lower Bound ===========
@@ -774,17 +711,13 @@ n_power_region <- n_region_from_power(out,
 #> 
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.150 1.000  0.589  0.521  0.656
-#> 2  63 0.146 1.000  0.610  0.541  0.675
-#> 3  67 0.149 1.000  0.705  0.638  0.764
-#> 4  69 0.146 1.000  0.693  0.628  0.755
-#> 5  71 0.156 1.000  0.790  0.728  0.841
-#> 6  75 0.153 1.000  0.796  0.734  0.845
-#> 7  77 0.142 1.000  0.762  0.696  0.814
-#> 8  93 0.151 1.000  0.814  0.755  0.863
-#> 9 100 0.151 1.000  0.881  0.828  0.918
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  72 0.146 1.000  0.727  0.659  0.782
+#> 4  75 0.153 1.000  0.786  0.723  0.836
+#> 5 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> 
 #> == Enter extending interval ...
@@ -805,18 +738,14 @@ n_power_region <- n_region_from_power(out,
 #> Estimated power at 75: 0.721, 95.0% confidence interval: [0.654,0.778]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
-#>      n   est   p.v reject r.cilo r.cihi
-#> 1   50 0.150 1.000  0.589  0.521  0.656
-#> 2   63 0.146 1.000  0.610  0.541  0.675
-#> 3   67 0.149 1.000  0.705  0.638  0.764
-#> 4   69 0.146 1.000  0.693  0.628  0.755
-#> 5   71 0.156 1.000  0.790  0.728  0.841
-#> 6   75 0.153 1.000  0.796  0.734  0.845
-#> 7   75 0.147 1.000  0.721  0.654  0.778
-#> 8   77 0.142 1.000  0.762  0.696  0.814
-#> 9   93 0.151 1.000  0.814  0.755  0.863
-#> 10 100 0.151 1.000  0.881  0.828  0.918
+#> [test_label]: x->m->y 
+#>     n   est   p.v reject r.cilo r.cihi
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  72 0.146 1.000  0.727  0.659  0.782
+#> 4  75 0.153 1.000  0.786  0.723  0.836
+#> 5  75 0.147 1.000  0.721  0.654  0.778
+#> 6 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> New interval: [75, 100] 
 #> Power curve used to find the next x ...
@@ -833,45 +762,37 @@ n_power_region <- n_region_from_power(out,
 #> Update the test(s):
 #> Update test_indirect: x->m->y :
 #> 
-#> Estimated power at 92: 0.865, 95.0% confidence interval: [0.811,0.906]
+#> Estimated power at 92: 0.841, 95.0% confidence interval: [0.783,0.884]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
-#>      n   est   p.v reject r.cilo r.cihi
-#> 1   50 0.150 1.000  0.589  0.521  0.656
-#> 2   63 0.146 1.000  0.610  0.541  0.675
-#> 3   67 0.149 1.000  0.705  0.638  0.764
-#> 4   69 0.146 1.000  0.693  0.628  0.755
-#> 5   71 0.156 1.000  0.790  0.728  0.841
-#> 6   75 0.153 1.000  0.796  0.734  0.845
-#> 7   75 0.147 1.000  0.721  0.654  0.778
-#> 8   77 0.142 1.000  0.762  0.696  0.814
-#> 9   92 0.154 1.000  0.865  0.811  0.906
-#> 10  93 0.151 1.000  0.814  0.755  0.863
-#> 11 100 0.151 1.000  0.881  0.828  0.918
+#> [test_label]: x->m->y 
+#>     n   est   p.v reject r.cilo r.cihi
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  72 0.146 1.000  0.727  0.659  0.782
+#> 4  75 0.153 1.000  0.786  0.723  0.836
+#> 5  75 0.147 1.000  0.721  0.654  0.778
+#> 6  92 0.142 1.000  0.841  0.783  0.884
+#> 7 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> - 'nls()' estimation skipped when less than 4 values of predictor examined.
 #> Solution found.
 #> 
 #> ========== Final Stage ==========
 #> 
-#> - Start at 2026-03-10 20:25:18 
+#> - Start at 2026-12-15 20:44:18 
 #> - Rejection Rates:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
-#>      n   est   p.v reject r.cilo r.cihi
-#> 1   50 0.150 1.000  0.589  0.521  0.656
-#> 2   63 0.146 1.000  0.610  0.541  0.675
-#> 3   67 0.149 1.000  0.705  0.638  0.764
-#> 4   69 0.146 1.000  0.693  0.628  0.755
-#> 5   71 0.156 1.000  0.790  0.728  0.841
-#> 6   75 0.153 1.000  0.796  0.734  0.845
-#> 7   75 0.147 1.000  0.721  0.654  0.778
-#> 8   77 0.142 1.000  0.762  0.696  0.814
-#> 9   92 0.154 1.000  0.865  0.811  0.906
-#> 10  93 0.151 1.000  0.814  0.755  0.863
-#> 11 100 0.151 1.000  0.881  0.828  0.918
+#> [test_label]: x->m->y 
+#>     n   est   p.v reject r.cilo r.cihi
+#> 1  50 0.150 1.000  0.586  0.516  0.651
+#> 2  67 0.147 1.000  0.684  0.618  0.745
+#> 3  72 0.146 1.000  0.727  0.659  0.782
+#> 4  75 0.153 1.000  0.786  0.723  0.836
+#> 5  75 0.147 1.000  0.721  0.654  0.778
+#> 6  92 0.142 1.000  0.841  0.783  0.884
+#> 7 100 0.151 1.000  0.881  0.828  0.918
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
@@ -898,21 +819,26 @@ n_power_region <- n_region_from_power(out,
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -1.37613      0.03324  
+#>    -1.34161      0.03264  
 #> 
-#> Degrees of Freedom: 2199 Total (i.e. Null);  2198 Residual
-#> Null Deviance:       2485 
-#> Residual Deviance: 2403  AIC: 2407
+#> Degrees of Freedom: 1399 Total (i.e. Null);  1398 Residual
+#> Null Deviance:       1588 
+#> Residual Deviance: 1527  AIC: 1531
 #> 
 #> 
 #> - Final Value: 92 
 #> 
-#> - Final Estimated Power: 0.8648 
-#> - Confidence Interval: [0.8107; 0.9055]
+#> - Final Estimated Power: 0.8408 
+#> - Confidence Interval: [0.7829; 0.8843]
 #> - CI Level: 95.00%
 n_power_region
 #> Call:
 #> n_region_from_power(object = out, seed = 2468)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                      Setting                                      
 #> Predictor(x)         Sample Size                                  
@@ -924,13 +850,13 @@ n_power_region
 #> Solution: 
 #> 
 #> Approximate region of sample sizes with power:
-#> - not significantly different from 0.800: 77 to 92
-#> - significantly lower than 0.800: 77
+#> - not significantly different from 0.800: 72 to 92
+#> - significantly lower than 0.800: 72
 #> - significantly higher than 0.800: 92
 #> 
 #> Confidence intervals of the estimated power:
-#> - for the lower bound (77): [0.696, 0.814]
-#> - for the upper bound (92): [0.811, 0.906]
+#> - for the lower bound (72): [0.659, 0.782]
+#> - for the upper bound (92): [0.783, 0.884]
 #> 
 #> Call `summary()` for detailed results.
 ```
@@ -972,12 +898,12 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> 
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.154 1.000  0.601  0.531  0.665
-#> 2  75 0.147 1.000  0.790  0.728  0.841
-#> 3  90 0.145 1.000  0.800  0.739  0.850
-#> 4  96 0.148 1.000  0.853  0.800  0.897
+#> 1  50 0.154 1.000  0.597  0.526  0.661
+#> 2  75 0.151 1.000  0.783  0.723  0.836
+#> 3  90 0.150 1.000  0.823  0.766  0.871
+#> 4  95 0.148 1.000  0.845  0.788  0.889
 #> 5 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> 
@@ -999,13 +925,13 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> Estimated power at 63: 0.707, 95.0% confidence interval: [0.638,0.764]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.154 1.000  0.601  0.531  0.665
+#> 1  50 0.154 1.000  0.597  0.526  0.661
 #> 2  63 0.156 1.000  0.707  0.638  0.764
-#> 3  75 0.147 1.000  0.790  0.728  0.841
-#> 4  90 0.145 1.000  0.800  0.739  0.850
-#> 5  96 0.148 1.000  0.853  0.800  0.897
+#> 3  75 0.151 1.000  0.783  0.723  0.836
+#> 4  90 0.150 1.000  0.823  0.766  0.871
+#> 5  95 0.148 1.000  0.845  0.788  0.889
 #> 6 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> New interval: [63, 75] 
@@ -1023,17 +949,17 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> Update the test(s):
 #> Update test_indirect: x->m->y :
 #> 
-#> Estimated power at 70: 0.744, 95.0% confidence interval: [0.680,0.800]
+#> Estimated power at 70: 0.729, 95.0% confidence interval: [0.665,0.787]
 #> - Rejection Rates:
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.154 1.000  0.601  0.531  0.665
+#> 1  50 0.154 1.000  0.597  0.526  0.661
 #> 2  63 0.156 1.000  0.707  0.638  0.764
-#> 3  70 0.153 1.000  0.744  0.680  0.800
-#> 4  75 0.147 1.000  0.790  0.728  0.841
-#> 5  90 0.145 1.000  0.800  0.739  0.850
-#> 6  96 0.148 1.000  0.853  0.800  0.897
+#> 3  70 0.148 1.000  0.729  0.665  0.787
+#> 4  75 0.151 1.000  0.783  0.723  0.836
+#> 5  90 0.150 1.000  0.823  0.766  0.871
+#> 6  95 0.148 1.000  0.845  0.788  0.889
 #> 7 100 0.151 1.000  0.881  0.828  0.918
 #> 
 #> - 'nls()' estimation skipped when less than 4 values of predictor examined.
@@ -1041,18 +967,18 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> 
 #> ========== Final Stage ==========
 #> 
-#> - Start at 2026-03-10 20:25:26 
+#> - Start at 2026-12-15 20:44:35 
 #> - Rejection Rates:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.154 1.000  0.601  0.531  0.665
+#> 1  50 0.154 1.000  0.597  0.526  0.661
 #> 2  63 0.156 1.000  0.707  0.638  0.764
-#> 3  70 0.153 1.000  0.744  0.680  0.800
-#> 4  75 0.147 1.000  0.790  0.728  0.841
-#> 5  90 0.145 1.000  0.800  0.739  0.850
-#> 6  96 0.148 1.000  0.853  0.800  0.897
+#> 3  70 0.148 1.000  0.729  0.665  0.787
+#> 4  75 0.151 1.000  0.783  0.723  0.836
+#> 5  90 0.150 1.000  0.823  0.766  0.871
+#> 6  95 0.148 1.000  0.845  0.788  0.889
 #> 7 100 0.151 1.000  0.881  0.828  0.918
 #> Notes:
 #> - n: The sample size in a trial.
@@ -1080,17 +1006,17 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -0.96135      0.02857  
+#>    -1.06305      0.02988  
 #> 
 #> Degrees of Freedom: 1399 Total (i.e. Null);  1398 Residual
-#> Null Deviance:       1517 
+#> Null Deviance:       1522 
 #> Residual Deviance: 1460  AIC: 1464
 #> 
 #> 
 #> - Final Value: 70 
 #> 
-#> - Final Estimated Power: 0.7441 
-#> - Confidence Interval: [0.6804; 0.8004]
+#> - Final Estimated Power: 0.7291 
+#> - Confidence Interval: [0.6646; 0.7868]
 #> - CI Level: 95.00%
 #> 
 #> =========== Phase 2: Lower Bound ===========
@@ -1116,18 +1042,18 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> 
 #> ========== Final Stage ==========
 #> 
-#> - Start at 2026-03-10 20:25:26 
+#> - Start at 2026-12-15 20:44:37 
 #> - Rejection Rates:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     n   est   p.v reject r.cilo r.cihi
-#> 1  50 0.154 1.000  0.601  0.531  0.665
+#> 1  50 0.154 1.000  0.597  0.526  0.661
 #> 2  63 0.156 1.000  0.707  0.638  0.764
-#> 3  70 0.153 1.000  0.744  0.680  0.800
-#> 4  75 0.147 1.000  0.790  0.728  0.841
-#> 5  90 0.145 1.000  0.800  0.739  0.850
-#> 6  96 0.148 1.000  0.853  0.800  0.897
+#> 3  70 0.148 1.000  0.729  0.665  0.787
+#> 4  75 0.151 1.000  0.783  0.723  0.836
+#> 5  90 0.150 1.000  0.823  0.766  0.871
+#> 6  95 0.148 1.000  0.845  0.788  0.889
 #> 7 100 0.151 1.000  0.881  0.828  0.918
 #> Notes:
 #> - n: The sample size in a trial.
@@ -1156,21 +1082,26 @@ n_power_region2 <- n_region_from_power(out_n_lb,
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -0.96135      0.02857  
+#>    -1.06305      0.02988  
 #> 
 #> Degrees of Freedom: 1399 Total (i.e. Null);  1398 Residual
-#> Null Deviance:       1517 
+#> Null Deviance:       1522 
 #> Residual Deviance: 1460  AIC: 1464
 #> 
 #> 
-#> - Final Value: 96 
+#> - Final Value: 95 
 #> 
-#> - Final Estimated Power: 0.8529 
-#> - Confidence Interval: [0.7995; 0.8971]
+#> - Final Estimated Power: 0.8454 
+#> - Confidence Interval: [0.7884; 0.8886]
 #> - CI Level: 95.00%
 n_power_region2
 #> Call:
 #> n_region_from_power(object = out_n_lb, seed = 24680)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                      Setting                                      
 #> Predictor(x)         Sample Size                                  
@@ -1182,13 +1113,13 @@ n_power_region2
 #> Solution: 
 #> 
 #> Approximate region of sample sizes with power:
-#> - not significantly different from 0.800: 70 to 96
+#> - not significantly different from 0.800: 70 to 95
 #> - significantly lower than 0.800: 70
-#> - significantly higher than 0.800: 96
+#> - significantly higher than 0.800: 95
 #> 
 #> Confidence intervals of the estimated power:
-#> - for the lower bound (70): [0.680, 0.800]
-#> - for the upper bound (96): [0.800, 0.897]
+#> - for the lower bound (70): [0.665, 0.787]
+#> - for the upper bound (95): [0.788, 0.889]
 #> 
 #> Call `summary()` for detailed results.
 ```

@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Oxygen_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Oxygen_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Quick Function: Simple Mediation with Observed Variables">
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">power4mome</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Quick Function: Simple Mediation with Observed Variables</h1>
             
-            <h4 data-toc-skip class="date">2026-03-07</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sfcheung/power4mome/blob/main/vignettes/articles/template_q_med_obs_simple.Rmd" class="external-link"><code>vignettes/articles/template_q_med_obs_simple.Rmd</code></a></small>
       <div class="d-none name"><code>template_q_med_obs_simple.Rmd</code></div>
@@ -238,7 +238,7 @@ for tests of indirect effects.</p>
 <span>  nrep <span class="op">=</span> <span class="fl">600</span>,</span>
 <span>  n <span class="op">=</span> <span class="fl">80</span>,</span>
 <span>  R <span class="op">=</span> <span class="fl">1000</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">1234</span></span>
+<span>  seed <span class="op">=</span> <span class="fl">2345</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>These are the arguments:</p>
 <ul>
@@ -281,6 +281,14 @@ to be used using an <code>nrep</code> of 2000 or 5000.</p></li>
 <span><span class="co">#&gt; ========== power4test Results ==========</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -290,6 +298,7 @@ to be used using an <code>nrep</code> of 2000 or 5000.</p></li>
 <span><span class="co">#&gt; == Model on Variables/Indicators ==</span></span>
 <span><span class="co">#&gt; m ~ x</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -335,7 +344,7 @@ to be used using an <code>nrep</code> of 2000 or 5000.</p></li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -345,6 +354,10 @@ to be used using an <code>nrep</code> of 2000 or 5000.</p></li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -359,20 +372,20 @@ to be used using an <code>nrep</code> of 2000 or 5000.</p></li>
 <span><span class="co">#&gt; =============== &lt;test_indirect: x-&gt;m-&gt;y&gt; ===============</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Mean(s) across replication:</span></span>
-<span><span class="co">#&gt;    est  cilo  cihi   sig pvalue</span></span>
-<span><span class="co">#&gt;  0.087 0.004 0.196 0.530  0.122</span></span>
+<span><span class="co">#&gt;   test_label   est  cilo  cihi   sig pvalue</span></span>
+<span><span class="co">#&gt; 1    x-&gt;m-&gt;y 0.089 0.006 0.199 0.550  0.100</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - The value 'sig' is the rejection rate.</span></span>
-<span><span class="co">#&gt; - If the null hypothesis is false, this is the power.</span></span>
-<span><span class="co">#&gt; - Number of valid replications for rejection rate: 600 </span></span>
-<span><span class="co">#&gt; - Proportion of valid replications for rejection rate: 1.000 </span></span>
+<span><span class="co">#&gt; - The column 'sig' shows the rejection rates.</span></span>
+<span><span class="co">#&gt; - If the null hypothesis is false, the rate is the power.</span></span>
+<span><span class="co">#&gt; - Number of valid replications for rejection rate(s): 600 </span></span>
+<span><span class="co">#&gt; - Proportion of valid replications for rejection rate(s): 1.000 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ========== power4test Power ==========</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m-&gt;y </span></span>
 <span><span class="co">#&gt;     est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 0.087 1.000  0.530  0.490  0.570</span></span>
+<span><span class="co">#&gt; 1 0.089 1.000  0.550  0.510  0.589</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
 <span><span class="co">#&gt; - est: The mean of the estimates in a test across replications.</span></span>
@@ -388,8 +401,8 @@ specified. It also automatically computes the population standardized
 indirect effect(s).</p>
 <p>The second section is the output of <code><a href="../reference/rejection_rates.html">rejection_rates()</a></code>,
 showing the power under the column <code>reject</code>.</p>
-<p>In this example, the power is about 0.53 for sample size 80, 95%
-confidence interval [0.49, 0.57].</p>
+<p>In this example, the power is about 0.55 for sample size 80, 95%
+confidence interval [0.51, 0.59].</p>
 </div>
 <div class="section level2">
 <h2 id="find-the-sample-size-with-the-target-power">Find the Sample Size with the Target Power<a class="anchor" aria-label="anchor" href="#find-the-sample-size-with-the-target-power"></a>
@@ -419,7 +432,7 @@ added, and a few more arguments:</p>
 <span>  R <span class="op">=</span> <span class="fl">199</span>,</span>
 <span>  final_nrep <span class="op">=</span> <span class="fl">2000</span>,</span>
 <span>  final_R <span class="op">=</span> <span class="fl">2000</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">1234</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">2345</span>,</span>
 <span>  mode <span class="op">=</span> <span class="st">"n"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>These are the arguments for this mode:</p>
@@ -464,6 +477,11 @@ in this stage.</p>
 <code><a href="../reference/x_from_power.html">n_from_power()</a></code>:</p>
 <pre><code><span><span class="co">#&gt; ========== n_from_power Results ==========</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Packages Version:</span></span>
+<span><span class="co">#&gt; - power4mome: 0.3.0</span></span>
+<span><span class="co">#&gt; - lavaan: 0.7.4</span></span>
+<span><span class="co">#&gt; - manymome: 0.3.8.3</span></span>
+<span><span class="co">#&gt; - lmhelprs: 0.4.5.9</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                                      Setting</span></span>
 <span><span class="co">#&gt; Predictor(x):                    Sample Size</span></span>
@@ -474,16 +492,16 @@ in this stage.</p>
 <span><span class="co">#&gt; Level of confidence:                  95.00%</span></span>
 <span><span class="co">#&gt; Target Power:                          0.800</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value of Sample Size (n): 111</span></span>
+<span><span class="co">#&gt; - Final Value of Sample Size (n): 110</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power (CI): 0.789 [0.771, 0.806]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power (CI): 0.791 [0.773, 0.809]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call `summary()` for detailed results.</span></span></code></pre>
 <p>In this example, the estimated sample size with power equal to (close
-to) the target level (0.80) is 111.</p>
+to) the target level (0.80) is 110.</p>
 <p>Based on 2000 replications, determined by <code>final_rep</code>, the
-estimated power for 111 is 0.789, 95% confidence interval [0.771,
-0.806].</p>
+estimated power for 110 is 0.791, 95% confidence interval [0.773,
+0.809].</p>
 <div class="section level3">
 <h3 id="how-is-being-close-enough-defined">How is Being “Close Enough” Defined<a class="anchor" aria-label="anchor" href="#how-is-being-close-enough-defined"></a>
 </h3>
@@ -525,7 +543,7 @@ power (mode <code>"power"</code>), with only the argument
 <span>  nrep <span class="op">=</span> <span class="fl">600</span>,</span>
 <span>  n <span class="op">=</span> <span class="fl">80</span>,</span>
 <span>  R <span class="op">=</span> <span class="fl">1000</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">1234</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">2345</span>,</span>
 <span>  mode <span class="op">=</span> <span class="st">"region"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>These are the arguments for this mode:</p>
@@ -553,7 +571,12 @@ iterations.</p></li>
 <span><span class="co">#&gt; Call:</span></span>
 <span><span class="co">#&gt; n_region_from_power(object = `&lt;hidden&gt;`, target_power = 0.8, </span></span>
 <span><span class="co">#&gt;     progress = TRUE, simulation_progress = NULL, max_trials = NULL, </span></span>
-<span><span class="co">#&gt;     seed = 1234, algorithm = NULL)</span></span>
+<span><span class="co">#&gt;     seed = 2345, algorithm = NULL)</span></span>
+<span><span class="co">#&gt; Packages Version:</span></span>
+<span><span class="co">#&gt; - power4mome: 0.3.0</span></span>
+<span><span class="co">#&gt; - lavaan: 0.7.4</span></span>
+<span><span class="co">#&gt; - manymome: 0.3.8.3</span></span>
+<span><span class="co">#&gt; - lmhelprs: 0.4.5.9</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                      Setting                                      </span></span>
 <span><span class="co">#&gt; Predictor(x)         Sample Size                                  </span></span>
@@ -565,16 +588,16 @@ iterations.</p></li>
 <span><span class="co">#&gt; Solution: </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Approximate region of sample sizes with power:</span></span>
-<span><span class="co">#&gt; - not significantly different from 0.800: 111 to 121</span></span>
-<span><span class="co">#&gt; - significantly lower than 0.800: 111</span></span>
-<span><span class="co">#&gt; - significantly higher than 0.800: 121</span></span>
+<span><span class="co">#&gt; - not significantly different from 0.800: 107 to 116</span></span>
+<span><span class="co">#&gt; - significantly lower than 0.800: 107</span></span>
+<span><span class="co">#&gt; - significantly higher than 0.800: 116</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Confidence intervals of the estimated power:</span></span>
-<span><span class="co">#&gt; - for the lower bound (111): [0.752, 0.818]</span></span>
-<span><span class="co">#&gt; - for the upper bound (121): [0.782, 0.844]</span></span>
+<span><span class="co">#&gt; - for the lower bound (107): [0.724, 0.792]</span></span>
+<span><span class="co">#&gt; - for the upper bound (116): [0.785, 0.847]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call `summary()` for detailed results.</span></span></code></pre>
-<p>In this example, the range of the sample size is 111 to 121.</p>
+<p>In this example, the range of the sample size is 107 to 116.</p>
 <p>The large the <code>nrep</code>, the higher the precision and so the
 narrower this region. However, it will also take longer to run.</p>
 <p>The results can also be visualized using the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>

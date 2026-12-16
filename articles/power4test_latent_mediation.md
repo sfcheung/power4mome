@@ -259,6 +259,14 @@ The population values can be shown by printing this object:
 
 out
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -274,6 +282,7 @@ out
 #> fm =~ fm1 + fm2 + fm3
 #> fy =~ fy1 + fy2 + fy3 + fy4 + fy5
 #> fx =~ fx1 + fx2 + fx3 + fx4
+#> 
 #> ====== Population Values ======
 #> 
 #> Regressions:
@@ -329,7 +338,7 @@ out
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 44 iterations
+#> lavaan 0.7-4 ended normally after 44 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -342,6 +351,11 @@ out
 #>   Test statistic                                38.042
 #>   Degrees of freedom                                51
 #>   P-value (Chi-square)                           0.910
+#>                                                       
+#>   Browne's residual (NT model-based) test             
+#>   Test statistic                                38.156
+#>   Degrees of freedom                                51
+#>   P-value (Chi-square)                           0.908
 ```
 
 By the default, the population model will be fitted to each dataset,
@@ -550,6 +564,14 @@ This is the default printout:
 
 out
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -565,6 +587,7 @@ out
 #> fm =~ fm1 + fm2 + fm3
 #> fy =~ fy1 + fy2 + fy3 + fy4 + fy5
 #> fx =~ fx1 + fx2 + fx3 + fx4
+#> 
 #> ====== Population Values ======
 #> 
 #> Regressions:
@@ -621,7 +644,7 @@ out
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 38 iterations
+#> lavaan 0.7-4 ended normally after 38 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -634,6 +657,11 @@ out
 #>   Test statistic                                69.181
 #>   Degrees of freedom                                51
 #>   P-value (Chi-square)                           0.046
+#>                                                       
+#>   Browne's residual (NT model-based) test             
+#>   Test statistic                                67.842
+#>   Degrees of freedom                                51
+#>   P-value (Chi-square)                           0.057
 #> 
 #> =========== <mc_out> ===========
 #> 
@@ -646,13 +674,13 @@ out
 #> ============= <test_indirect: fx->fm->fy> =============
 #> 
 #> Mean(s) across replication:
-#>    est   cilo  cihi   sig pvalue
-#>  0.336 -0.056 0.832 0.492  0.100
+#>   test_label   est   cilo  cihi   sig pvalue
+#> 1 fx->fm->fy 0.336 -0.056 0.833 0.492  0.099
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 400 
-#> - Proportion of valid replications for rejection rate: 1.000
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 400 
+#> - Proportion of valid replications for rejection rate(s): 1.000
 ```
 
 ### Compute the Power
@@ -667,7 +695,7 @@ rate can be retrieved by
 out_power <- rejection_rates(out)
 out_power
 #> [test]: test_indirect: fx->fm->fy 
-#> [test_label]: Test 
+#> [test_label]: fx->fm->fy 
 #>     est   p.v reject r.cilo r.cihi
 #> 1 0.336 1.000  0.492  0.444  0.541
 #> Notes:
@@ -724,9 +752,9 @@ This is the estimated power when the sample size is 200.
 out_new_n_reject <- rejection_rates(out_new_n)
 out_new_n_reject
 #> [test]: test_indirect: fx->fm->fy 
-#> [test_label]: Test 
+#> [test_label]: fx->fm->fy 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.352 1.000  0.818  0.777  0.852
+#> 1 0.352 1.000  0.815  0.774  0.850
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -738,7 +766,7 @@ out_new_n_reject
 #> - Refer to the tests for the meanings of other columns.
 ```
 
-The estimated power is 0.818, 95% confidence interval \[0.777; 0.852\],
+The estimated power is 0.815, 95% confidence interval \[0.774; 0.850\],
 when the sample size is 200.
 
 This technique can be repeated to find the required sample size for a
@@ -773,7 +801,7 @@ This is the estimated power with higher population reliability:
 out_new_rel_reject <- rejection_rates(out_new_rel)
 out_new_rel_reject
 #> [test]: test_indirect: fx->fm->fy 
-#> [test_label]: Test 
+#> [test_label]: fx->fm->fy 
 #>     est   p.v reject r.cilo r.cihi
 #> 1 0.235 1.000  0.988  0.971  0.995
 #> Notes:
@@ -865,12 +893,12 @@ too:
 
 rejection_rates(out_several_ns)
 #> [test]: test_indirect: fx->fm->fy 
-#> [test_label]: Test 
+#> [test_label]: fx->fm->fy 
 #>     n   est   p.v reject r.cilo r.cihi
 #> 1 175 0.327 1.000  0.703  0.656  0.745
 #> 2 200 0.329 1.000  0.833  0.793  0.866
-#> 3 225 0.340 1.000  0.897  0.864  0.924
-#> 4 250 0.330 1.000  0.907  0.875  0.932
+#> 3 225 0.340 1.000  0.900  0.867  0.926
+#> 4 250 0.330 1.000  0.910  0.878  0.934
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.

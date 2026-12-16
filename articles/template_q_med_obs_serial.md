@@ -187,6 +187,14 @@ out_power
 #> ========== power4test Results ==========
 #> 
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -197,6 +205,7 @@ out_power
 #> m1 ~ x
 #> m2 ~ m1 + x
 #> y ~ m1 + m2 + x
+#> 
 #> ====== Population Values ======
 #> 
 #> Regressions:
@@ -248,7 +257,7 @@ out_power
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -258,6 +267,10 @@ out_power
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 #> 
@@ -272,20 +285,20 @@ out_power
 #> ============ <test_indirect: x->m1->m2->y> ============
 #> 
 #> Mean(s) across replication:
-#>    est  cilo  cihi   sig pvalue
-#>  0.046 0.007 0.102 0.710  0.057
+#>     test_label   est  cilo  cihi   sig pvalue
+#> 1 x->m1->m2->y 0.046 0.007 0.102 0.718  0.057
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 600 
-#> - Proportion of valid replications for rejection rate: 1.000 
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 600 
+#> - Proportion of valid replications for rejection rate(s): 1.000 
 #> 
 #> ========== power4test Power ==========
 #> 
 #> [test]: test_indirect: x->m1->m2->y 
-#> [test_label]: Test 
+#> [test_label]: x->m1->m2->y 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.046 1.000  0.710  0.672  0.745
+#> 1 0.046 1.000  0.718  0.681  0.753
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -306,8 +319,8 @@ The second section is the output of
 [`rejection_rates()`](https://sfcheung.github.io/power4mome/reference/rejection_rates.md),
 showing the power under the column `reject`.
 
-In this example, the power is about 0.71 for sample size 100, 95%
-confidence interval \[0.67, 0.74\].
+In this example, the power is about 0.72 for sample size 100, 95%
+confidence interval \[0.68, 0.75\].
 
 ## Find the Sample Size with the Target Power
 
@@ -388,6 +401,11 @@ This is the printout, showing only the section from the output of
 
     #> ========== n_from_power Results ==========
     #> 
+    #> Packages Version:
+    #> - power4mome: 0.3.0
+    #> - lavaan: 0.7.4
+    #> - manymome: 0.3.8.3
+    #> - lmhelprs: 0.4.5.9
     #> 
     #>                                      Setting
     #> Predictor(x):                    Sample Size
@@ -398,17 +416,17 @@ This is the printout, showing only the section from the output of
     #> Level of confidence:                  95.00%
     #> Target Power:                          0.800
     #> 
-    #> - Final Value of Sample Size (n): 119
+    #> - Final Value of Sample Size (n): 113
     #> 
-    #> - Final Estimated Power (CI): 0.804 [0.786, 0.821]
+    #> - Final Estimated Power (CI): 0.789 [0.771, 0.807]
     #> 
     #> Call `summary()` for detailed results.
 
 In this example, the estimated sample size with power equal to (close
-to) the target level (0.80) is 119.
+to) the target level (0.80) is 113.
 
 Based on 2000 replications, determined by `final_rep`, the estimated
-power for 119 is 0.804, 95% confidence interval \[0.786, 0.821\].
+power for 113 is 0.789, 95% confidence interval \[0.771, 0.807\].
 
 ### How is Being “Close Enough” Defined
 
@@ -482,6 +500,11 @@ This is the printout, showing only the section from the output of
     #> n_region_from_power(object = `<hidden>`, target_power = 0.8, 
     #>     progress = TRUE, simulation_progress = NULL, max_trials = NULL, 
     #>     seed = 1234, algorithm = NULL)
+    #> Packages Version:
+    #> - power4mome: 0.3.0
+    #> - lavaan: 0.7.4
+    #> - manymome: 0.3.8.3
+    #> - lmhelprs: 0.4.5.9
     #> 
     #>                      Setting                                      
     #> Predictor(x)         Sample Size                                  
@@ -493,17 +516,17 @@ This is the printout, showing only the section from the output of
     #> Solution: 
     #> 
     #> Approximate region of sample sizes with power:
-    #> - not significantly different from 0.800: 113 to 125
-    #> - significantly lower than 0.800: 113
-    #> - significantly higher than 0.800: 125
+    #> - not significantly different from 0.800: 111 to 119
+    #> - significantly lower than 0.800: 111
+    #> - significantly higher than 0.800: 119
     #> 
     #> Confidence intervals of the estimated power:
-    #> - for the lower bound (113): [0.726, 0.794]
-    #> - for the upper bound (125): [0.800, 0.859]
+    #> - for the lower bound (111): [0.747, 0.813]
+    #> - for the upper bound (119): [0.796, 0.856]
     #> 
     #> Call `summary()` for detailed results.
 
-In this example, the range of the sample size is 113 to 125.
+In this example, the range of the sample size is 111 to 119.
 
 The large the `nrep`, the higher the precision and so the narrower this
 region. However, it will also take longer to run.

@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Oxygen_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Oxygen_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Quick Template: Serial Mediation with Latent Variables">
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">power4mome</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -107,7 +107,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Quick Template: Serial Mediation with Latent Variables</h1>
             
-            <h4 data-toc-skip class="date">2026-03-10</h4>
+            <h4 data-toc-skip class="date">2026-12-16</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sfcheung/power4mome/blob/main/vignettes/articles/template_n_from_power_mediation_lav_serial.Rmd" class="external-link"><code>vignettes/articles/template_n_from_power_mediation_lav_serial.Rmd</code></a></small>
       <div class="d-none name"><code>template_n_from_power_mediation_lav_serial.Rmd</code></div>
@@ -294,6 +294,14 @@ on how to set <code>number_of_indicators</code> and
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out</span>,</span>
 <span>      data_long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -315,6 +323,7 @@ on how to set <code>number_of_indicators</code> and
 <span><span class="co">#&gt; m3 =~ m31 + m32 + m33 + m34</span></span>
 <span><span class="co">#&gt; y =~ y1 + y2 + y3</span></span>
 <span><span class="co">#&gt; x =~ x1 + x2 + x3</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Regressions:</span></span>
@@ -460,7 +469,7 @@ on how to set <code>number_of_indicators</code> and
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 34 iterations</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 34 iterations</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -473,6 +482,11 @@ on how to set <code>number_of_indicators</code> and
 <span><span class="co">#&gt;   Test statistic                               108.973</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                               109</span></span>
 <span><span class="co">#&gt;   P-value (Chi-square)                           0.483</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
+<span><span class="co">#&gt;   Test statistic                               102.821</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                               109</span></span>
+<span><span class="co">#&gt;   P-value (Chi-square)                           0.649</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; =========== &lt;mc_out&gt; ===========</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -485,18 +499,18 @@ on how to set <code>number_of_indicators</code> and
 <span><span class="co">#&gt; ========== &lt;test_indirect: x-&gt;m1-&gt;m2-&gt;m3-&gt;y&gt; ==========</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Mean(s) across replication:</span></span>
-<span><span class="co">#&gt;    est  cilo  cihi   sig pvalue</span></span>
-<span><span class="co">#&gt;  0.040 0.001 0.102 0.628  0.082</span></span>
+<span><span class="co">#&gt;         test_label   est  cilo  cihi   sig pvalue</span></span>
+<span><span class="co">#&gt; 1 x-&gt;m1-&gt;m2-&gt;m3-&gt;y 0.040 0.001 0.102 0.623  0.082</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - The value 'sig' is the rejection rate.</span></span>
-<span><span class="co">#&gt; - If the null hypothesis is false, this is the power.</span></span>
-<span><span class="co">#&gt; - Number of valid replications for rejection rate: 600 </span></span>
-<span><span class="co">#&gt; - Proportion of valid replications for rejection rate: 1.000</span></span>
+<span><span class="co">#&gt; - The column 'sig' shows the rejection rates.</span></span>
+<span><span class="co">#&gt; - If the null hypothesis is false, the rate is the power.</span></span>
+<span><span class="co">#&gt; - Number of valid replications for rejection rate(s): 600 </span></span>
+<span><span class="co">#&gt; - Proportion of valid replications for rejection rate(s): 1.000</span></span>
 <span><span class="fu"><a href="../reference/rejection_rates.html">rejection_rates</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m1-&gt;m2-&gt;m3-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m1-&gt;m2-&gt;m3-&gt;y </span></span>
 <span><span class="co">#&gt;     est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 0.040 1.000  0.628  0.589  0.666</span></span>
+<span><span class="co">#&gt; 1 0.040 1.000  0.623  0.584  0.661</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
 <span><span class="co">#&gt; - est: The mean of the estimates in a test across replications.</span></span>
@@ -559,6 +573,11 @@ size is too different from the target power.</p>
 <span><span class="va">n_power_region</span></span>
 <span><span class="co">#&gt; Call:</span></span>
 <span><span class="co">#&gt; n_region_from_power(object = out, seed = 1357)</span></span>
+<span><span class="co">#&gt; Packages Version:</span></span>
+<span><span class="co">#&gt; - power4mome: 0.3.0</span></span>
+<span><span class="co">#&gt; - lavaan: 0.7.4</span></span>
+<span><span class="co">#&gt; - manymome: 0.3.8.3</span></span>
+<span><span class="co">#&gt; - lmhelprs: 0.4.5.9</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                      Setting                                      </span></span>
 <span><span class="co">#&gt; Predictor(x)         Sample Size                                  </span></span>
@@ -570,13 +589,13 @@ size is too different from the target power.</p>
 <span><span class="co">#&gt; Solution: </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Approximate region of sample sizes with power:</span></span>
-<span><span class="co">#&gt; - not significantly different from 0.800: 228 to 289</span></span>
-<span><span class="co">#&gt; - significantly lower than 0.800: 228</span></span>
-<span><span class="co">#&gt; - significantly higher than 0.800: 289</span></span>
+<span><span class="co">#&gt; - not significantly different from 0.800: 253 to 299</span></span>
+<span><span class="co">#&gt; - significantly lower than 0.800: 253</span></span>
+<span><span class="co">#&gt; - significantly higher than 0.800: 299</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Confidence intervals of the estimated power:</span></span>
-<span><span class="co">#&gt; - for the lower bound (228): [0.712, 0.781]</span></span>
-<span><span class="co">#&gt; - for the upper bound (289): [0.812, 0.870]</span></span>
+<span><span class="co">#&gt; - for the lower bound (253): [0.735, 0.802]</span></span>
+<span><span class="co">#&gt; - for the upper bound (299): [0.814, 0.872]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call `summary()` for detailed results.</span></span>
 <span></span>
@@ -590,12 +609,12 @@ Power Curve
 </div>
 <p>As shown above, approximately:</p>
 <ul>
-<li><p>sample sizes lower than 228 have power significantly lower than
+<li><p>sample sizes lower than 253 have power significantly lower than
 .80, and</p></li>
-<li><p>sample sizes higher than 289 have power significantly higher than
+<li><p>sample sizes higher than 299 have power significantly higher than
 .80.</p></li>
 </ul>
-<p>In other words, sample sizes between 228 and 289 have power not
+<p>In other words, sample sizes between 253 and 299 have power not
 significantly different from .80.</p>
 <p>If necessary, detailed results can be printed by
 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>:</p>
@@ -620,10 +639,10 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Major Results ===</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value (Sample Size): 228</span></span>
+<span><span class="co">#&gt; - Final Value (Sample Size): 253</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power: 0.748 </span></span>
-<span><span class="co">#&gt; - Confidence Interval: [0.712; 0.781]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power: 0.770 </span></span>
+<span><span class="co">#&gt; - Confidence Interval: [0.735; 0.802]</span></span>
 <span><span class="co">#&gt; - Level of confidence: 95.0%</span></span>
 <span><span class="co">#&gt; - Based on 600 replications.</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -631,8 +650,8 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Algorithm: bisection </span></span>
 <span><span class="co">#&gt; - Tolerance for 'close enough': Within 0.02000 of 0.800 </span></span>
-<span><span class="co">#&gt; - The range of values explored: 200 to 255 </span></span>
-<span><span class="co">#&gt; - Time spent in the search: 1.392 mins </span></span>
+<span><span class="co">#&gt; - The range of values explored: 200 to 257 </span></span>
+<span><span class="co">#&gt; - Time spent in the search: 3.493 mins </span></span>
 <span><span class="co">#&gt; - The final crude model for the power-predictor relation:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Type: Logistic Regression </span></span>
@@ -650,20 +669,22 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt; (Intercept)            x  </span></span>
-<span><span class="co">#&gt;    -2.75160      0.01653  </span></span>
+<span><span class="co">#&gt;    -2.19168      0.01339  </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Degrees of Freedom: 1799 Total (i.e. Null);  1798 Residual</span></span>
-<span><span class="co">#&gt; Null Deviance:       2110 </span></span>
-<span><span class="co">#&gt; Residual Deviance: 2062  AIC: 2066</span></span>
+<span><span class="co">#&gt; Degrees of Freedom: 2999 Total (i.e. Null);  2998 Residual</span></span>
+<span><span class="co">#&gt; Null Deviance:       3535 </span></span>
+<span><span class="co">#&gt; Residual Deviance: 3486  AIC: 3490</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Detailed Results:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m1-&gt;m2-&gt;m3-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m1-&gt;m2-&gt;m3-&gt;y </span></span>
 <span><span class="co">#&gt;     n   est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 200 0.040 1.000  0.628  0.589  0.666</span></span>
-<span><span class="co">#&gt; 2 228 0.040 1.000  0.748  0.712  0.781</span></span>
-<span><span class="co">#&gt; 3 255 0.040 1.000  0.805  0.771  0.835</span></span>
+<span><span class="co">#&gt; 1 200 0.040 1.000  0.623  0.584  0.661</span></span>
+<span><span class="co">#&gt; 2 229 0.039 1.000  0.707  0.669  0.742</span></span>
+<span><span class="co">#&gt; 3 246 0.039 1.000  0.725  0.688  0.759</span></span>
+<span><span class="co">#&gt; 4 253 0.038 1.000  0.770  0.735  0.802</span></span>
+<span><span class="co">#&gt; 5 257 0.039 1.000  0.795  0.761  0.825</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - n: The sample size in a trial.</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
@@ -694,10 +715,10 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Major Results ===</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value (Sample Size): 289</span></span>
+<span><span class="co">#&gt; - Final Value (Sample Size): 299</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power: 0.843 </span></span>
-<span><span class="co">#&gt; - Confidence Interval: [0.812; 0.870]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power: 0.845 </span></span>
+<span><span class="co">#&gt; - Confidence Interval: [0.814; 0.872]</span></span>
 <span><span class="co">#&gt; - Level of confidence: 95.0%</span></span>
 <span><span class="co">#&gt; - Based on 600 replications.</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -705,11 +726,11 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Algorithm: bisection </span></span>
 <span><span class="co">#&gt; - Tolerance for 'close enough': Within 0.02000 of 0.800 </span></span>
-<span><span class="co">#&gt; - The range of values explored: 137 to 534 </span></span>
-<span><span class="co">#&gt; - Time spent in the search: 4.456 mins </span></span>
+<span><span class="co">#&gt; - The range of values explored: 200 to 426 </span></span>
+<span><span class="co">#&gt; - Time spent in the search: 3.484 mins </span></span>
 <span><span class="co">#&gt; - The final crude model for the power-predictor relation:</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Model Type: Nonlinear Regression Model </span></span>
+<span><span class="co">#&gt; Model Type: Logistic Regression </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call:</span></span>
 <span><span class="co">#&gt; power_curve(object = by_x_1, formula = power_model, start = power_curve_start, </span></span>
@@ -719,29 +740,31 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; Predictor: n (Sample Size)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model:</span></span>
-<span><span class="co">#&gt; Nonlinear regression model</span></span>
-<span><span class="co">#&gt;   model: reject ~ 1 - I(exp((a - x)/b))</span></span>
-<span><span class="co">#&gt;    data: "(Omitted)"</span></span>
-<span><span class="co">#&gt;     a     b </span></span>
-<span><span class="co">#&gt;  94.6 103.3 </span></span>
-<span><span class="co">#&gt;  residual sum-of-squares: 0.8086</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Algorithm "port", convergence message: both X-convergence and relative convergence (5)</span></span>
+<span><span class="co">#&gt; Call:  stats::glm(formula = reject ~ x, family = "binomial", data = reject1)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Coefficients:</span></span>
+<span><span class="co">#&gt; (Intercept)            x  </span></span>
+<span><span class="co">#&gt;    -1.88432      0.01206  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Degrees of Freedom: 5399 Total (i.e. Null);  5398 Residual</span></span>
+<span><span class="co">#&gt; Null Deviance:       5505 </span></span>
+<span><span class="co">#&gt; Residual Deviance: 5162  AIC: 5166</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Detailed Results:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m1-&gt;m2-&gt;m3-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m1-&gt;m2-&gt;m3-&gt;y </span></span>
 <span><span class="co">#&gt;     n   est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 137 0.041 1.000  0.337  0.300  0.375</span></span>
-<span><span class="co">#&gt; 2 200 0.040 1.000  0.628  0.589  0.666</span></span>
-<span><span class="co">#&gt; 3 228 0.040 1.000  0.748  0.712  0.781</span></span>
-<span><span class="co">#&gt; 4 255 0.040 1.000  0.805  0.771  0.835</span></span>
-<span><span class="co">#&gt; 5 260 0.039 1.000  0.785  0.750  0.816</span></span>
-<span><span class="co">#&gt; 6 265 0.039 1.000  0.795  0.761  0.825</span></span>
-<span><span class="co">#&gt; 7 289 0.039 1.000  0.843  0.812  0.870</span></span>
-<span><span class="co">#&gt; 8 338 0.038 1.000  0.908  0.883  0.929</span></span>
-<span><span class="co">#&gt; 9 534 0.038 1.000  0.980  0.965  0.989</span></span>
+<span><span class="co">#&gt; 1 200 0.040 1.000  0.623  0.584  0.661</span></span>
+<span><span class="co">#&gt; 2 229 0.039 1.000  0.707  0.669  0.742</span></span>
+<span><span class="co">#&gt; 3 246 0.039 1.000  0.725  0.688  0.759</span></span>
+<span><span class="co">#&gt; 4 253 0.038 1.000  0.770  0.735  0.802</span></span>
+<span><span class="co">#&gt; 5 257 0.039 1.000  0.795  0.761  0.825</span></span>
+<span><span class="co">#&gt; 6 271 0.039 1.000  0.805  0.771  0.835</span></span>
+<span><span class="co">#&gt; 7 299 0.038 1.000  0.845  0.814  0.872</span></span>
+<span><span class="co">#&gt; 8 349 0.038 1.000  0.905  0.879  0.926</span></span>
+<span><span class="co">#&gt; 9 426 0.039 1.000  0.963  0.945  0.976</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - n: The sample size in a trial.</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>

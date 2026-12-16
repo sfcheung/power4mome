@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Oxygen_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Oxygen_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Sample Size Given Desired Power (Probabilistic Bisection)">
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">power4mome</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Sample Size Given Desired Power (Probabilistic Bisection)</h1>
             
-            <h4 data-toc-skip class="date">2026-03-10</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sfcheung/power4mome/blob/main/vignettes/articles/x_from_power_for_n_pb.Rmd" class="external-link"><code>vignettes/articles/x_from_power_for_n_pb.Rmd</code></a></small>
       <div class="d-none name"><code>x_from_power_for_n_pb.Rmd</code></div>
@@ -299,6 +299,14 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out</span>,</span>
 <span>      data_long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -310,6 +318,7 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; m ~ x</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -376,7 +385,7 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -386,6 +395,10 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span></code></pre></div>
 <p>The argument <code>data_long = TRUE</code> is used to verify the
@@ -491,6 +504,14 @@ printed when run in an interactive session.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -502,6 +523,7 @@ printed when run in an interactive session.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; m ~ x</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -547,7 +569,7 @@ printed when run in an interactive session.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -557,6 +579,10 @@ printed when run in an interactive session.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -571,15 +597,13 @@ printed when run in an interactive session.</p>
 <span><span class="co">#&gt; =============== &lt;test_indirect: x-&gt;m-&gt;y&gt; ===============</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Mean(s) across replication:</span></span>
-<span><span class="co">#&gt;    est cilo cihi   sig pvalue       R   nlt0 alpha bz_39 bz_79 bz_119 bz_159</span></span>
-<span><span class="co">#&gt;  0.167  NaN  NaN 0.548  0.129 199.000 16.860 0.050 0.496 0.523  0.528  0.536</span></span>
-<span><span class="co">#&gt;  bz_199</span></span>
-<span><span class="co">#&gt;   0.540</span></span>
+<span><span class="co">#&gt;   test_label   est cilo cihi   sig pvalue       R   nlt0 alpha</span></span>
+<span><span class="co">#&gt; 1    x-&gt;m-&gt;y 0.167  NaN  NaN 0.546  0.129 199.000 16.520 0.050</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - The value 'sig' is the rejection rate.</span></span>
-<span><span class="co">#&gt; - If the null hypothesis is false, this is the power.</span></span>
-<span><span class="co">#&gt; - Number of valid replications for rejection rate: 50 </span></span>
-<span><span class="co">#&gt; - Proportion of valid replications for rejection rate: 1.000</span></span></code></pre></div>
+<span><span class="co">#&gt; - The column 'sig' shows the rejection rates.</span></span>
+<span><span class="co">#&gt; - If the null hypothesis is false, the rate is the power.</span></span>
+<span><span class="co">#&gt; - Number of valid replications for rejection rate(s): 50 </span></span>
+<span><span class="co">#&gt; - Proportion of valid replications for rejection rate(s): 1.000</span></span></code></pre></div>
 <p>As shown above, the settings are correct. The columns after
 <code>R</code> (e.g., <code>nlt0</code> and <code>bz_39</code>) are for
 the method by <span class="citation">Boos &amp; Zhang (2000)</span>. The
@@ -661,6 +685,11 @@ solution, but the longer the search.</p>
 <span><span class="co">#&gt; power4mome::x_from_power(object = out, x = "n", target_power = 0.8, </span></span>
 <span><span class="co">#&gt;     what = "point", goal = "ci_hit", final_nrep = 2000, final_R = 2000, </span></span>
 <span><span class="co">#&gt;     seed = 1234, algorithm = "probabilistic_bisection")</span></span>
+<span><span class="co">#&gt; Packages Version:</span></span>
+<span><span class="co">#&gt; - power4mome: 0.3.0</span></span>
+<span><span class="co">#&gt; - lavaan: 0.7.4</span></span>
+<span><span class="co">#&gt; - manymome: 0.3.8.3</span></span>
+<span><span class="co">#&gt; - lmhelprs: 0.4.5.9</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                                      Setting</span></span>
 <span><span class="co">#&gt; Predictor(x):                    Sample Size</span></span>
@@ -671,14 +700,14 @@ solution, but the longer the search.</p>
 <span><span class="co">#&gt; Level of confidence:                  95.00%</span></span>
 <span><span class="co">#&gt; Target Power:                          0.800</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value of Sample Size (n): 103</span></span>
+<span><span class="co">#&gt; - Final Value of Sample Size (n): 101</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power (CI): 0.814 [0.797, 0.831]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power (CI): 0.799 [0.781, 0.816]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call `summary()` for detailed results.</span></span></code></pre></div>
-<p>The estimated sample size is 103. The estimated power based on
-simulation is 0.814, with its confidence interval equal to [0.797,
-0.831].</p>
+<p>The estimated sample size is 101. The estimated power based on
+simulation is 0.799, with its confidence interval equal to [0.781,
+0.816].</p>
 <p>To obtain a more detailed results for the search, we can use the
 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> method:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
@@ -699,10 +728,10 @@ simulation is 0.814, with its confidence interval equal to [0.797,
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Major Results ===</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value (Sample Size): 103</span></span>
+<span><span class="co">#&gt; - Final Value (Sample Size): 101</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power: 0.814 </span></span>
-<span><span class="co">#&gt; - Confidence Interval: [0.797; 0.831]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power: 0.799 </span></span>
+<span><span class="co">#&gt; - Confidence Interval: [0.781; 0.816]</span></span>
 <span><span class="co">#&gt; - Level of confidence: 95.0%</span></span>
 <span><span class="co">#&gt; - Based on 2000 replications.</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -711,7 +740,7 @@ simulation is 0.814, with its confidence interval equal to [0.797,
 <span><span class="co">#&gt; - Algorithm: probabilistic_bisection </span></span>
 <span><span class="co">#&gt; - Tolerance for 'close enough': Within 0.01525 of 0.800 </span></span>
 <span><span class="co">#&gt; - The range of values explored: 50 to 2000 </span></span>
-<span><span class="co">#&gt; - Time spent in the search: 2.176 mins </span></span>
+<span><span class="co">#&gt; - Time spent in the search: 2.714 mins </span></span>
 <span><span class="co">#&gt; - The final crude model for the power-predictor relation:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Type: Linear Regression </span></span>
@@ -730,23 +759,23 @@ simulation is 0.814, with its confidence interval equal to [0.797,
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt; (Intercept)            x  </span></span>
-<span><span class="co">#&gt;   0.7952892    0.0001529  </span></span>
+<span><span class="co">#&gt;   0.7827128    0.0001617  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Detailed Results:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m-&gt;y </span></span>
 <span><span class="co">#&gt;      n   est   p.v nrep reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1   50 0.167 1.000   50  0.548  0.404  0.670</span></span>
-<span><span class="co">#&gt; 2   50 0.145 1.000   51  0.451  0.323  0.586</span></span>
-<span><span class="co">#&gt; 3  103 0.153 1.000 2000  0.814  0.797  0.831</span></span>
-<span><span class="co">#&gt; 4  142 0.153 1.000   51  0.899  0.790  0.957</span></span>
-<span><span class="co">#&gt; 5  216 0.159 1.000   51  1.000  0.930  1.000</span></span>
-<span><span class="co">#&gt; 6  350 0.147 1.000   51  1.000  0.930  1.000</span></span>
-<span><span class="co">#&gt; 7  591 0.150 1.000   51  1.000  0.930  1.000</span></span>
-<span><span class="co">#&gt; 8 1025 0.152 1.000   51  1.000  0.930  1.000</span></span>
-<span><span class="co">#&gt; 9 2000 0.150 1.000   51  1.000  0.930  1.000</span></span>
+<span><span class="co">#&gt; 1   50 0.167 1.000   50  0.546  0.404  0.670</span></span>
+<span><span class="co">#&gt; 2   50 0.145 1.000   51  0.468  0.341  0.605</span></span>
+<span><span class="co">#&gt; 3  101 0.152 1.000 2000  0.799  0.781  0.816</span></span>
+<span><span class="co">#&gt; 4  142 0.159 1.000   51  0.952  0.868  0.989</span></span>
+<span><span class="co">#&gt; 5  216 0.156 1.000   51  0.988  0.897  0.997</span></span>
+<span><span class="co">#&gt; 6  350 0.149 1.000   51  1.000  0.930  1.000</span></span>
+<span><span class="co">#&gt; 7  591 0.146 1.000   51  1.000  0.930  1.000</span></span>
+<span><span class="co">#&gt; 8 1025 0.155 1.000   51  1.000  0.930  1.000</span></span>
+<span><span class="co">#&gt; 9 2000 0.149 1.000   51  1.000  0.930  1.000</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - n: The sample size in a trial.</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>

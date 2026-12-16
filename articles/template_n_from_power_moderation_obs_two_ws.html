@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Oxygen_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Oxygen_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Quick Template: Moderation with Observed Variables: Two Moderators">
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">power4mome</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -107,7 +107,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Quick Template: Moderation with Observed Variables: Two Moderators</h1>
             
-            <h4 data-toc-skip class="date">2026-02-28</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sfcheung/power4mome/blob/main/vignettes/articles/template_n_from_power_moderation_obs_two_ws.Rmd" class="external-link"><code>vignettes/articles/template_n_from_power_moderation_obs_two_ws.Rmd</code></a></small>
       <div class="d-none name"><code>template_n_from_power_moderation_obs_two_ws.Rmd</code></div>
@@ -287,6 +287,14 @@ The Model
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out</span>,</span>
 <span>      data_long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -296,6 +304,7 @@ The Model
 <span><span class="co">#&gt; == Model on Variables/Indicators ==</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; y ~ x + w1 + w2 + x:w1 + x:w2</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -327,7 +336,7 @@ The Model
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variances:</span></span>
 <span><span class="co">#&gt;                    Population</span></span>
-<span><span class="co">#&gt;    .y                 0.937  </span></span>
+<span><span class="co">#&gt;    .y                 0.938  </span></span>
 <span><span class="co">#&gt;     x                 1.000  </span></span>
 <span><span class="co">#&gt;     w1                1.000  </span></span>
 <span><span class="co">#&gt;     w2                1.000  </span></span>
@@ -343,6 +352,8 @@ The Model
 <span><span class="co">#&gt;  Path: x -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): w1, w2</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: w1, w2</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.y~x + (b.x:w1)*(w1) + (b.x:w2)*(w2))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;      [w1]    [w2] (w1) (w2)    ind</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD M+1.0SD    1    1  0.350</span></span>
@@ -351,13 +362,17 @@ The Model
 <span><span class="co">#&gt; 4 M-1.0SD M-1.0SD   -1   -1 -0.150</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional effects.</span></span>
-<span><span class="co">#&gt;  </span></span>
+<span><span class="co">#&gt;   - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Conditional effects ==</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Path: w1 -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): x</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: x</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.y~w1 + (b.x:w1)*(x))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       [x] (x)    ind</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD   1  0.250</span></span>
@@ -365,13 +380,17 @@ The Model
 <span><span class="co">#&gt; 3 M-1.0SD  -1 -0.050</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional effects.</span></span>
-<span><span class="co">#&gt;  </span></span>
+<span><span class="co">#&gt;   - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Conditional effects ==</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Path: w2 -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): x</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: x</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.y~w2 + (b.x:w2)*(x))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       [x] (x)   ind</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD   1 0.200</span></span>
@@ -379,7 +398,9 @@ The Model
 <span><span class="co">#&gt; 3 M-1.0SD  -1 0.000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional effects.</span></span>
-<span><span class="co">#&gt;  </span></span>
+<span><span class="co">#&gt;   - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ======================= Data Information =======================</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -418,8 +439,8 @@ The Model
 <span><span class="co">#&gt;   x ~~                     </span></span>
 <span><span class="co">#&gt;     w1               -0.002</span></span>
 <span><span class="co">#&gt;     w2               -0.006</span></span>
-<span><span class="co">#&gt;     x:w1             -0.005</span></span>
-<span><span class="co">#&gt;     x:w2             -0.004</span></span>
+<span><span class="co">#&gt;     x:w1             -0.003</span></span>
+<span><span class="co">#&gt;     x:w2             -0.003</span></span>
 <span><span class="co">#&gt;   w1 ~~                    </span></span>
 <span><span class="co">#&gt;     w2                0.008</span></span>
 <span><span class="co">#&gt;     x:w1             -0.007</span></span>
@@ -442,7 +463,7 @@ The Model
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; The models:</span></span>
 <span><span class="co">#&gt; y ~ x + w1 + w2 + x:w1 + x:w2</span></span>
-<span><span class="co">#&gt; &lt;environment: 0x00000187d575a620&gt;</span></span>
+<span><span class="co">#&gt; &lt;environment: 0x000001ff6787c930&gt;</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ===== &lt;test_parameters: CIs (pars: y~x:w1,y~x:w2)&gt; =====</span></span>
@@ -522,6 +543,11 @@ size is too different from the target power.</p>
 <span><span class="va">n_power_region</span></span>
 <span><span class="co">#&gt; Call:</span></span>
 <span><span class="co">#&gt; n_region_from_power(object = out, seed = 1357)</span></span>
+<span><span class="co">#&gt; Packages Version:</span></span>
+<span><span class="co">#&gt; - power4mome: 0.3.0</span></span>
+<span><span class="co">#&gt; - lavaan: 0.7.4</span></span>
+<span><span class="co">#&gt; - manymome: 0.3.8.3</span></span>
+<span><span class="co">#&gt; - lmhelprs: 0.4.5.9</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                      Setting                                      </span></span>
 <span><span class="co">#&gt; Predictor(x)         Sample Size                                  </span></span>
@@ -533,13 +559,13 @@ size is too different from the target power.</p>
 <span><span class="co">#&gt; Solution: </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Approximate region of sample sizes with power:</span></span>
-<span><span class="co">#&gt; - not significantly different from 0.800: 715 to 796</span></span>
-<span><span class="co">#&gt; - significantly lower than 0.800: 715</span></span>
-<span><span class="co">#&gt; - significantly higher than 0.800: 796</span></span>
+<span><span class="co">#&gt; - not significantly different from 0.800: 727 to 857</span></span>
+<span><span class="co">#&gt; - significantly lower than 0.800: 727</span></span>
+<span><span class="co">#&gt; - significantly higher than 0.800: 857</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Confidence intervals of the estimated power:</span></span>
-<span><span class="co">#&gt; - for the lower bound (715): [0.714, 0.783]</span></span>
-<span><span class="co">#&gt; - for the upper bound (796): [0.793, 0.853]</span></span>
+<span><span class="co">#&gt; - for the lower bound (727): [0.728, 0.796]</span></span>
+<span><span class="co">#&gt; - for the upper bound (857): [0.801, 0.861]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call `summary()` for detailed results.</span></span>
 <span></span>
@@ -553,12 +579,12 @@ Power Curve
 </div>
 <p>As shown above, approximately:</p>
 <ul>
-<li><p>sample sizes lower than 715 have power significantly lower than
+<li><p>sample sizes lower than 727 have power significantly lower than
 .80, and</p></li>
-<li><p>sample sizes higher than 796 have power significantly higher than
+<li><p>sample sizes higher than 857 have power significantly higher than
 .80.</p></li>
 </ul>
-<p>In other words, sample sizes between 715 and 796 have power not
+<p>In other words, sample sizes between 727 and 857 have power not
 significantly different from .80.</p>
 <p>If necessary, detailed results can be printed by
 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>:</p>
@@ -583,10 +609,10 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Major Results ===</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value (Sample Size): 715</span></span>
+<span><span class="co">#&gt; - Final Value (Sample Size): 727</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power: 0.750 </span></span>
-<span><span class="co">#&gt; - Confidence Interval: [0.714; 0.783]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power: 0.763 </span></span>
+<span><span class="co">#&gt; - Confidence Interval: [0.728; 0.796]</span></span>
 <span><span class="co">#&gt; - Level of confidence: 95.0%</span></span>
 <span><span class="co">#&gt; - Based on 600 replications.</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -595,7 +621,7 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; - Algorithm: bisection </span></span>
 <span><span class="co">#&gt; - Tolerance for 'close enough': Within 0.02000 of 0.800 </span></span>
 <span><span class="co">#&gt; - The range of values explored: 200 to 857 </span></span>
-<span><span class="co">#&gt; - Time spent in the search: 31.89 secs </span></span>
+<span><span class="co">#&gt; - Time spent in the search: 47.47 secs </span></span>
 <span><span class="co">#&gt; - The final crude model for the power-predictor relation:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Type: Logistic Regression </span></span>
@@ -613,11 +639,11 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt; (Intercept)            x  </span></span>
-<span><span class="co">#&gt;   -2.176872     0.004802  </span></span>
+<span><span class="co">#&gt;   -2.097328     0.004591  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Degrees of Freedom: 2999 Total (i.e. Null);  2998 Residual</span></span>
-<span><span class="co">#&gt; Null Deviance:       4030 </span></span>
-<span><span class="co">#&gt; Residual Deviance: 3290  AIC: 3294</span></span>
+<span><span class="co">#&gt; Null Deviance:       4040 </span></span>
+<span><span class="co">#&gt; Residual Deviance: 3340  AIC: 3344</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Detailed Results:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -626,9 +652,9 @@ significantly different from .80.</p>
 <span><span class="co">#&gt;     n  est   p.v reject r.cilo r.cihi</span></span>
 <span><span class="co">#&gt; 1 200  NaN 1.000  0.187  0.158  0.220</span></span>
 <span><span class="co">#&gt; 2 400  NaN 1.000  0.492  0.452  0.532</span></span>
-<span><span class="co">#&gt; 3 629  NaN 1.000  0.727  0.690  0.761</span></span>
-<span><span class="co">#&gt; 4 715  NaN 1.000  0.750  0.714  0.783</span></span>
-<span><span class="co">#&gt; 5 857  NaN 1.000  0.862  0.832  0.887</span></span>
+<span><span class="co">#&gt; 3 629  NaN 1.000  0.722  0.684  0.756</span></span>
+<span><span class="co">#&gt; 4 727  NaN 1.000  0.763  0.728  0.796</span></span>
+<span><span class="co">#&gt; 5 857  NaN 1.000  0.833  0.801  0.861</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - n: The sample size in a trial.</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
@@ -659,10 +685,10 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Major Results ===</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Value (Sample Size): 796</span></span>
+<span><span class="co">#&gt; - Final Value (Sample Size): 857</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Final Estimated Power: 0.825 </span></span>
-<span><span class="co">#&gt; - Confidence Interval: [0.793; 0.853]</span></span>
+<span><span class="co">#&gt; - Final Estimated Power: 0.833 </span></span>
+<span><span class="co">#&gt; - Confidence Interval: [0.801; 0.861]</span></span>
 <span><span class="co">#&gt; - Level of confidence: 95.0%</span></span>
 <span><span class="co">#&gt; - Based on 600 replications.</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -671,15 +697,16 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; - Algorithm: bisection </span></span>
 <span><span class="co">#&gt; - Tolerance for 'close enough': Within 0.02000 of 0.800 </span></span>
 <span><span class="co">#&gt; - The range of values explored: 200 to 857 </span></span>
-<span><span class="co">#&gt; - Time spent in the search: 26.87 secs </span></span>
+<span><span class="co">#&gt; - Time spent in the search: 0.7316 secs </span></span>
 <span><span class="co">#&gt; - The final crude model for the power-predictor relation:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Type: Logistic Regression </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Call:</span></span>
-<span><span class="co">#&gt; power_curve(object = by_x_1, formula = power_model, start = power_curve_start, </span></span>
-<span><span class="co">#&gt;     lower_bound = lower_bound, upper_bound = upper_bound, nls_args = nls_args, </span></span>
-<span><span class="co">#&gt;     nls_control = nls_control, verbose = progress)</span></span>
+<span><span class="co">#&gt; power_curve(object = by_x_1, formula = power_curve_args$power_model, </span></span>
+<span><span class="co">#&gt;     start = power_curve_args$start, lower_bound = power_curve_args$lower_bound, </span></span>
+<span><span class="co">#&gt;     upper_bound = power_curve_args$upper_bound, nls_args = power_curve_args$nls_args, </span></span>
+<span><span class="co">#&gt;     nls_control = power_curve_args$nls_control, verbose = progress)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Predictor: n (Sample Size)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -689,11 +716,11 @@ significantly different from .80.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt; (Intercept)            x  </span></span>
-<span><span class="co">#&gt;   -2.121993     0.004671  </span></span>
+<span><span class="co">#&gt;   -2.097328     0.004591  </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Degrees of Freedom: 4799 Total (i.e. Null);  4798 Residual</span></span>
-<span><span class="co">#&gt; Null Deviance:       6207 </span></span>
-<span><span class="co">#&gt; Residual Deviance: 5302  AIC: 5306</span></span>
+<span><span class="co">#&gt; Degrees of Freedom: 2999 Total (i.e. Null);  2998 Residual</span></span>
+<span><span class="co">#&gt; Null Deviance:       4040 </span></span>
+<span><span class="co">#&gt; Residual Deviance: 3340  AIC: 3344</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; - Detailed Results:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -702,12 +729,9 @@ significantly different from .80.</p>
 <span><span class="co">#&gt;     n  est   p.v reject r.cilo r.cihi</span></span>
 <span><span class="co">#&gt; 1 200  NaN 1.000  0.187  0.158  0.220</span></span>
 <span><span class="co">#&gt; 2 400  NaN 1.000  0.492  0.452  0.532</span></span>
-<span><span class="co">#&gt; 3 529  NaN 1.000  0.598  0.559  0.637</span></span>
-<span><span class="co">#&gt; 4 629  NaN 1.000  0.727  0.690  0.761</span></span>
-<span><span class="co">#&gt; 5 715  NaN 1.000  0.750  0.714  0.783</span></span>
-<span><span class="co">#&gt; 6 739  NaN 1.000  0.772  0.736  0.803</span></span>
-<span><span class="co">#&gt; 7 796  NaN 1.000  0.825  0.793  0.853</span></span>
-<span><span class="co">#&gt; 8 857  NaN 1.000  0.862  0.832  0.887</span></span>
+<span><span class="co">#&gt; 3 629  NaN 1.000  0.722  0.684  0.756</span></span>
+<span><span class="co">#&gt; 4 727  NaN 1.000  0.763  0.728  0.796</span></span>
+<span><span class="co">#&gt; 5 857  NaN 1.000  0.833  0.801  0.861</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - n: The sample size in a trial.</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>

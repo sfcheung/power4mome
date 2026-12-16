@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Oxygen_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Hind-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Oxygen_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Power Analysis for Moderation, Mediation, and Moderated Mediation">
@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">power4mome</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.34</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Power Analysis for Moderation, Mediation, and Moderated Mediation</h1>
             
-            <h4 data-toc-skip class="date">2026-03-10</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sfcheung/power4mome/blob/main/vignettes/power4mome.Rmd" class="external-link"><code>vignettes/power4mome.Rmd</code></a></small>
       <div class="d-none name"><code>power4mome.Rmd</code></div>
@@ -278,6 +278,14 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -289,6 +297,7 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; m ~ x</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -333,7 +342,7 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -343,6 +352,10 @@ and &lt;code&gt;&lt;a href=&quot;https://rdrr.io/r/base/Random.html&quot; class=
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span></code></pre></div>
 <p>By default, the population model will be fitted to each dataset,
@@ -363,6 +376,14 @@ correctly.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out</span>,</span>
 <span>      data_long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -374,6 +395,7 @@ correctly.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; m ~ x</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -440,7 +462,7 @@ correctly.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -450,6 +472,10 @@ correctly.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span></code></pre></div>
 <p>The section <code>Descriptive Statistics</code>, generated by
@@ -530,6 +556,14 @@ determining whether a sample size has sufficient power.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -541,6 +575,7 @@ determining whether a sample size has sufficient power.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; m ~ x</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -586,7 +621,7 @@ determining whether a sample size has sufficient power.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -596,6 +631,10 @@ determining whether a sample size has sufficient power.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -610,24 +649,24 @@ determining whether a sample size has sufficient power.</p>
 <span><span class="co">#&gt; =============== &lt;test_indirect: x-&gt;m-&gt;y&gt; ===============</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Mean(s) across replication:</span></span>
-<span><span class="co">#&gt;    est   cilo  cihi   sig pvalue</span></span>
-<span><span class="co">#&gt;  0.152 -0.009 0.347 0.468  0.166</span></span>
+<span><span class="co">#&gt;   test_label   est   cilo  cihi   sig pvalue</span></span>
+<span><span class="co">#&gt; 1    x-&gt;m-&gt;y 0.152 -0.009 0.347 0.472  0.166</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - The value 'sig' is the rejection rate.</span></span>
-<span><span class="co">#&gt; - If the null hypothesis is false, this is the power.</span></span>
-<span><span class="co">#&gt; - Number of valid replications for rejection rate: 400 </span></span>
-<span><span class="co">#&gt; - Proportion of valid replications for rejection rate: 1.000</span></span></code></pre></div>
+<span><span class="co">#&gt; - The column 'sig' shows the rejection rates.</span></span>
+<span><span class="co">#&gt; - If the null hypothesis is false, the rate is the power.</span></span>
+<span><span class="co">#&gt; - Number of valid replications for rejection rate(s): 400 </span></span>
+<span><span class="co">#&gt; - Proportion of valid replications for rejection rate(s): 1.000</span></span></code></pre></div>
 <p>The summary of the test:</p>
 <pre><code><span><span class="co">#&gt; =============== &lt;test_indirect: x-&gt;m-&gt;y&gt; ===============</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Mean(s) across replication:</span></span>
-<span><span class="co">#&gt;    est   cilo  cihi   sig pvalue</span></span>
-<span><span class="co">#&gt;  0.152 -0.009 0.347 0.468  0.166</span></span>
+<span><span class="co">#&gt;   test_label   est   cilo  cihi   sig pvalue</span></span>
+<span><span class="co">#&gt; 1    x-&gt;m-&gt;y 0.152 -0.009 0.347 0.472  0.166</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - The value 'sig' is the rejection rate.</span></span>
-<span><span class="co">#&gt; - If the null hypothesis is false, this is the power.</span></span>
-<span><span class="co">#&gt; - Number of valid replications for rejection rate: 400 </span></span>
-<span><span class="co">#&gt; - Proportion of valid replications for rejection rate: 1.000</span></span></code></pre>
+<span><span class="co">#&gt; - The column 'sig' shows the rejection rates.</span></span>
+<span><span class="co">#&gt; - If the null hypothesis is false, the rate is the power.</span></span>
+<span><span class="co">#&gt; - Number of valid replications for rejection rate(s): 400 </span></span>
+<span><span class="co">#&gt; - Proportion of valid replications for rejection rate(s): 1.000</span></span></code></pre>
 <p>The mean of the estimates across all the replications is 0.152, close
 to the population value.</p>
 </div>
@@ -643,9 +682,9 @@ false. In addition to using <code>test_long = TRUE</code> in
 <code class="sourceCode R"><span><span class="va">out_power</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rejection_rates.html">rejection_rates</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="va">out_power</span></span>
 <span><span class="co">#&gt; [test]: test_indirect: x-&gt;m-&gt;y </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m-&gt;y </span></span>
 <span><span class="co">#&gt;     est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 0.152 1.000  0.468  0.419  0.516</span></span>
+<span><span class="co">#&gt; 1 0.152 1.000  0.472  0.424  0.521</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
 <span><span class="co">#&gt; - est: The mean of the estimates in a test across replications.</span></span>
@@ -656,7 +695,7 @@ false. In addition to using <code>test_long = TRUE</code> in
 <span><span class="co">#&gt;   on Wilson's (1927) method.</span></span>
 <span><span class="co">#&gt; - Refer to the tests for the meanings of other columns.</span></span></code></pre></div>
 <p>In the example above, the estimated power of the test of the indirect
-effect, conducted by Monte Carlo confidence intervals, is 0.468, under
+effect, conducted by Monte Carlo confidence intervals, is 0.472, under
 the column <code>reject</code>.</p>
 <p><code>p.v</code> is the proportion of valid results across
 replications. <code>1.000</code> means that the test conducted normally
@@ -664,7 +703,7 @@ in all replications.</p>
 <p>By default, the 95% confidence interval of the rejection rate (power)
 based on normal approximation is also printed, under the column
 <code>r.cilo</code> and <code>r.cihi</code>. In this example, the 95%
-confidence interval is [0.419; 0.516].</p>
+confidence interval is [0.424; 0.521].</p>
 </div>
 </div>
 <div class="section level2">
@@ -727,6 +766,14 @@ convention for product term values is different: <code>l</code> denotes
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out2</span>,</span>
 <span>      data_long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -736,6 +783,7 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt; == Model on Variables/Indicators ==</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; y ~ x + w + x:w + control</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -785,6 +833,8 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt;  Path: x -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): w</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: w</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.y~x + (b.x:w)*(w))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       [w] (w)    ind</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD   1  0.250</span></span>
@@ -792,13 +842,17 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt; 3 M-1.0SD  -1 -0.050</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional effects.</span></span>
-<span><span class="co">#&gt;  </span></span>
+<span><span class="co">#&gt;   - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Conditional effects ==</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Path: w -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): x</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: x</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.y~w + (b.x:w)*(x))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       [x] (x)    ind</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD   1  0.250</span></span>
@@ -806,7 +860,9 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt; 3 M-1.0SD  -1 -0.050</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional effects.</span></span>
-<span><span class="co">#&gt;  </span></span>
+<span><span class="co">#&gt;   - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ======================= Data Information =======================</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -845,7 +901,7 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt;     x:w               0.002</span></span>
 <span><span class="co">#&gt;     control           0.101</span></span>
 <span><span class="co">#&gt;   w ~~                     </span></span>
-<span><span class="co">#&gt;     x:w              -0.004</span></span>
+<span><span class="co">#&gt;     x:w              -0.005</span></span>
 <span><span class="co">#&gt;     control           0.001</span></span>
 <span><span class="co">#&gt;   x:w ~~                   </span></span>
 <span><span class="co">#&gt;     control           0.004</span></span>
@@ -859,7 +915,7 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -869,6 +925,10 @@ convention for product term values is different: <code>l</code> denotes
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 0</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.000</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 0</span></span></code></pre></div>
 <p>The population values for the regression paths are what we specified,
@@ -985,6 +1045,14 @@ setting up this syntax.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">out3</span>,</span>
 <span>      data_long <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ===================== Package Information =====================</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Created by power4mome 0.3.0 </span></span>
+<span><span class="co">#&gt; Supporting packages:</span></span>
+<span><span class="co">#&gt; - lavaan 0.7.4 </span></span>
+<span><span class="co">#&gt; - manymome 0.3.8.3 </span></span>
+<span><span class="co">#&gt; - lmhelprs 0.4.5.9 </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====================== Model Information ======================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Model on Factors/Variables ==</span></span>
@@ -996,6 +1064,7 @@ setting up this syntax.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; m ~ x + w + x:w</span></span>
 <span><span class="co">#&gt; y ~ m + x</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ====== Population Values ======</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1020,7 +1089,7 @@ setting up this syntax.</p>
 <span><span class="co">#&gt; Variances:</span></span>
 <span><span class="co">#&gt;                    Population</span></span>
 <span><span class="co">#&gt;    .m                 0.898  </span></span>
-<span><span class="co">#&gt;    .y                 0.881  </span></span>
+<span><span class="co">#&gt;    .y                 0.882  </span></span>
 <span><span class="co">#&gt;     x                 1.000  </span></span>
 <span><span class="co">#&gt;     w                 1.000  </span></span>
 <span><span class="co">#&gt;     x:w               1.000  </span></span>
@@ -1043,6 +1112,8 @@ setting up this syntax.</p>
 <span><span class="co">#&gt;  Path: x -&gt; m -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): w</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: w</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.m~x + (b.x:w)*(w))*(b.y~m)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       [w] (w)   ind   m~x   y~m</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD   1 0.105 0.350 0.300</span></span>
@@ -1052,6 +1123,8 @@ setting up this syntax.</p>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional indirect effects.</span></span>
 <span><span class="co">#&gt;  - 'm~x','y~m' is/are the path coefficient(s) along the path conditional</span></span>
 <span><span class="co">#&gt;    on the moderator(s).</span></span>
+<span><span class="co">#&gt;  - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; == Conditional indirect effects ==</span></span>
@@ -1059,6 +1132,8 @@ setting up this syntax.</p>
 <span><span class="co">#&gt;  Path: w -&gt; m -&gt; y</span></span>
 <span><span class="co">#&gt;  Conditional on moderator(s): x</span></span>
 <span><span class="co">#&gt;  Moderator(s) represented by: x</span></span>
+<span><span class="co">#&gt;  Computation Formula:</span></span>
+<span><span class="co">#&gt;    (b.m~w + (b.x:w)*(x))*(b.y~m)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       [x] (x)   ind   m~w   y~m</span></span>
 <span><span class="co">#&gt; 1 M+1.0SD   1 0.045 0.150 0.300</span></span>
@@ -1068,6 +1143,8 @@ setting up this syntax.</p>
 <span><span class="co">#&gt;  - The 'ind' column shows the conditional indirect effects.</span></span>
 <span><span class="co">#&gt;  - 'm~w','y~m' is/are the path coefficient(s) along the path conditional</span></span>
 <span><span class="co">#&gt;    on the moderator(s).</span></span>
+<span><span class="co">#&gt;  - Call 'print_all_cond_indirect_effects()' to print the detailed</span></span>
+<span><span class="co">#&gt;    outputs of all levels.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ======================= Data Information =======================</span></span>
@@ -1106,9 +1183,9 @@ setting up this syntax.</p>
 <span><span class="co">#&gt;                     est.std</span></span>
 <span><span class="co">#&gt;   x ~~                     </span></span>
 <span><span class="co">#&gt;     w                 0.003</span></span>
-<span><span class="co">#&gt;     x:w              -0.001</span></span>
+<span><span class="co">#&gt;     x:w              -0.004</span></span>
 <span><span class="co">#&gt;   w ~~                     </span></span>
-<span><span class="co">#&gt;     x:w               0.008</span></span>
+<span><span class="co">#&gt;     x:w               0.007</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ==================== Extra Element(s) Found ====================</span></span>
@@ -1119,7 +1196,7 @@ setting up this syntax.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ============ &lt;fit&gt; ============</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; lavaan 0.6-21 ended normally after 1 iteration</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 1 iteration</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -1129,6 +1206,11 @@ setting up this syntax.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Test statistic                                 0.007</span></span>
+<span><span class="co">#&gt;   Degrees of freedom                                 2</span></span>
+<span><span class="co">#&gt;   P-value (Chi-square)                           0.997</span></span>
+<span><span class="co">#&gt;                                                       </span></span>
+<span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
 <span><span class="co">#&gt;   Test statistic                                 0.007</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                 2</span></span>
 <span><span class="co">#&gt;   P-value (Chi-square)                           0.997</span></span></code></pre></div>
@@ -1185,9 +1267,9 @@ power:</p>
 <code class="sourceCode R"><span><span class="va">out3_power</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rejection_rates.html">rejection_rates</a></span><span class="op">(</span><span class="va">out3</span><span class="op">)</span></span>
 <span><span class="va">out3_power</span></span>
 <span><span class="co">#&gt; [test]: test_index_of_mome: x-&gt;m-&gt;y, moderated by w </span></span>
-<span><span class="co">#&gt; [test_label]: Test </span></span>
+<span><span class="co">#&gt; [test_label]: x-&gt;m-&gt;y, moderated by w </span></span>
 <span><span class="co">#&gt;     est   p.v reject r.cilo r.cihi</span></span>
-<span><span class="co">#&gt; 1 0.016 1.000  0.055  0.037  0.082</span></span>
+<span><span class="co">#&gt; 1 0.016 1.000  0.052  0.035  0.079</span></span>
 <span><span class="co">#&gt; Notes:</span></span>
 <span><span class="co">#&gt; - p.v: The proportion of valid replications.</span></span>
 <span><span class="co">#&gt; - est: The mean of the estimates in a test across replications.</span></span>
@@ -1198,8 +1280,8 @@ power:</p>
 <span><span class="co">#&gt;   on Wilson's (1927) method.</span></span>
 <span><span class="co">#&gt; - Refer to the tests for the meanings of other columns.</span></span></code></pre></div>
 <p>The estimated power of the test of moderated mediation effect,
-conducted by a test of the index of moderated mediation, is 0.055, 95%
-confidence interval [0.037; 0.082].</p>
+conducted by a test of the index of moderated mediation, is 0.052, 95%
+confidence interval [0.035; 0.079].</p>
 <p>Unlike the previous example on moderation tested by regression,
 estimating the power of Monte Carlo confidence intervals is
 substantially slower. However, this is necessary because Monte Carlo or

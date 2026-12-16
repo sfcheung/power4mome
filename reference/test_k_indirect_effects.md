@@ -243,10 +243,10 @@ print(test_ind,
 #> 
 #> ===================== Package Information =====================
 #> 
-#> Created by power4mome 0.2.1.34 
+#> Created by power4mome 0.3.0 
 #> Supporting packages:
-#> - lavaan 0.7.3 
-#> - manymome 0.3.7 
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8 
 #> - lmhelprs 0.4.5 
 #> 
 #> ====================== Model Information ======================
@@ -313,7 +313,7 @@ print(test_ind,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -344,8 +344,8 @@ print(test_ind,
 #> 
 #> Mean(s) across replication:
 #>     test_label   est   cilo  cihi pvalue   sig
-#> 1 x -> m1 -> y 0.026 -0.043 0.091  0.512 0.000
-#> 2 x -> m2 -> y 0.034 -0.078 0.160  0.396 0.200
+#> 1 x -> m1 -> y 0.026 -0.043 0.095  0.512 0.000
+#> 2 x -> m2 -> y 0.034 -0.083 0.146  0.400 0.200
 #> 
 #> - The column 'sig' shows the rejection rates.
 #> - If the null hypothesis is false, the rate is the power.
@@ -370,10 +370,10 @@ print(test_ind_all_sig,
 #> 
 #> ===================== Package Information =====================
 #> 
-#> Created by power4mome 0.2.1.34 
+#> Created by power4mome 0.3.0 
 #> Supporting packages:
-#> - lavaan 0.7.3 
-#> - manymome 0.3.7 
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8 
 #> - lmhelprs 0.4.5 
 #> 
 #> ====================== Model Information ======================
@@ -440,7 +440,7 @@ print(test_ind_all_sig,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB

@@ -1,6 +1,6 @@
 # power4mome
 
-(Version 0.2.1.34, updated on 2026-11-02, [release
+(Version 0.3.0, updated on 2026-12-15, [release
 history](https://sfcheung.github.io/power4mome/news/index.html))
 
 This package is for power analysis and sample size determination for

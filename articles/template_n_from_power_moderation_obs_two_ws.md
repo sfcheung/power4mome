@@ -177,6 +177,14 @@ The results:
 print(out,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -186,6 +194,7 @@ print(out,
 #> == Model on Variables/Indicators ==
 #> 
 #> y ~ x + w1 + w2 + x:w1 + x:w2
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -217,7 +226,7 @@ print(out,
 #> 
 #> Variances:
 #>                    Population
-#>    .y                 0.937  
+#>    .y                 0.938  
 #>     x                 1.000  
 #>     w1                1.000  
 #>     w2                1.000  
@@ -233,6 +242,8 @@ print(out,
 #>  Path: x -> y
 #>  Conditional on moderator(s): w1, w2
 #>  Moderator(s) represented by: w1, w2
+#>  Computation Formula:
+#>    (b.y~x + (b.x:w1)*(w1) + (b.x:w2)*(w2))
 #> 
 #>      [w1]    [w2] (w1) (w2)    ind
 #> 1 M+1.0SD M+1.0SD    1    1  0.350
@@ -241,13 +252,17 @@ print(out,
 #> 4 M-1.0SD M-1.0SD   -1   -1 -0.150
 #> 
 #>  - The 'ind' column shows the conditional effects.
-#>  
+#>   - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
+#> 
 #> 
 #> == Conditional effects ==
 #> 
 #>  Path: w1 -> y
 #>  Conditional on moderator(s): x
 #>  Moderator(s) represented by: x
+#>  Computation Formula:
+#>    (b.y~w1 + (b.x:w1)*(x))
 #> 
 #>       [x] (x)    ind
 #> 1 M+1.0SD   1  0.250
@@ -255,13 +270,17 @@ print(out,
 #> 3 M-1.0SD  -1 -0.050
 #> 
 #>  - The 'ind' column shows the conditional effects.
-#>  
+#>   - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
+#> 
 #> 
 #> == Conditional effects ==
 #> 
 #>  Path: w2 -> y
 #>  Conditional on moderator(s): x
 #>  Moderator(s) represented by: x
+#>  Computation Formula:
+#>    (b.y~w2 + (b.x:w2)*(x))
 #> 
 #>       [x] (x)   ind
 #> 1 M+1.0SD   1 0.200
@@ -269,7 +288,9 @@ print(out,
 #> 3 M-1.0SD  -1 0.000
 #> 
 #>  - The 'ind' column shows the conditional effects.
-#>  
+#>   - Call 'print_all_cond_indirect_effects()' to print the detailed
+#>    outputs of all levels.
+#> 
 #> 
 #> ======================= Data Information =======================
 #> 
@@ -308,8 +329,8 @@ print(out,
 #>   x ~~                     
 #>     w1               -0.002
 #>     w2               -0.006
-#>     x:w1             -0.005
-#>     x:w2             -0.004
+#>     x:w1             -0.003
+#>     x:w2             -0.003
 #>   w1 ~~                    
 #>     w2                0.008
 #>     x:w1             -0.007
@@ -332,7 +353,7 @@ print(out,
 #> 
 #> The models:
 #> y ~ x + w1 + w2 + x:w1 + x:w2
-#> <environment: 0x00000187d575a620>
+#> <environment: 0x000001ff6787c930>
 #> 
 #> 
 #> ===== <test_parameters: CIs (pars: y~x:w1,y~x:w2)> =====
@@ -422,6 +443,11 @@ The results:
 n_power_region
 #> Call:
 #> n_region_from_power(object = out, seed = 1357)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                      Setting                                      
 #> Predictor(x)         Sample Size                                  
@@ -433,13 +459,13 @@ n_power_region
 #> Solution: 
 #> 
 #> Approximate region of sample sizes with power:
-#> - not significantly different from 0.800: 715 to 796
-#> - significantly lower than 0.800: 715
-#> - significantly higher than 0.800: 796
+#> - not significantly different from 0.800: 727 to 857
+#> - significantly lower than 0.800: 727
+#> - significantly higher than 0.800: 857
 #> 
 #> Confidence intervals of the estimated power:
-#> - for the lower bound (715): [0.714, 0.783]
-#> - for the upper bound (796): [0.793, 0.853]
+#> - for the lower bound (727): [0.728, 0.796]
+#> - for the upper bound (857): [0.801, 0.861]
 #> 
 #> Call `summary()` for detailed results.
 
@@ -454,12 +480,12 @@ Power Curve
 
 As shown above, approximately:
 
-- sample sizes lower than 715 have power significantly lower than .80,
+- sample sizes lower than 727 have power significantly lower than .80,
   and
 
-- sample sizes higher than 796 have power significantly higher than .80.
+- sample sizes higher than 857 have power significantly higher than .80.
 
-In other words, sample sizes between 715 and 796 have power not
+In other words, sample sizes between 727 and 857 have power not
 significantly different from .80.
 
 If necessary, detailed results can be printed by
@@ -487,10 +513,10 @@ summary(n_power_region)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 715
+#> - Final Value (Sample Size): 727
 #> 
-#> - Final Estimated Power: 0.750 
-#> - Confidence Interval: [0.714; 0.783]
+#> - Final Estimated Power: 0.763 
+#> - Confidence Interval: [0.728; 0.796]
 #> - Level of confidence: 95.0%
 #> - Based on 600 replications.
 #> 
@@ -499,7 +525,7 @@ summary(n_power_region)
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
 #> - The range of values explored: 200 to 857 
-#> - Time spent in the search: 31.89 secs 
+#> - Time spent in the search: 47.47 secs 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -517,11 +543,11 @@ summary(n_power_region)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>   -2.176872     0.004802  
+#>   -2.097328     0.004591  
 #> 
 #> Degrees of Freedom: 2999 Total (i.e. Null);  2998 Residual
-#> Null Deviance:       4030 
-#> Residual Deviance: 3290  AIC: 3294
+#> Null Deviance:       4040 
+#> Residual Deviance: 3340  AIC: 3344
 #> 
 #> - Detailed Results:
 #> 
@@ -530,9 +556,9 @@ summary(n_power_region)
 #>     n  est   p.v reject r.cilo r.cihi
 #> 1 200  NaN 1.000  0.187  0.158  0.220
 #> 2 400  NaN 1.000  0.492  0.452  0.532
-#> 3 629  NaN 1.000  0.727  0.690  0.761
-#> 4 715  NaN 1.000  0.750  0.714  0.783
-#> 5 857  NaN 1.000  0.862  0.832  0.887
+#> 3 629  NaN 1.000  0.722  0.684  0.756
+#> 4 727  NaN 1.000  0.763  0.728  0.796
+#> 5 857  NaN 1.000  0.833  0.801  0.861
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
@@ -563,10 +589,10 @@ summary(n_power_region)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 796
+#> - Final Value (Sample Size): 857
 #> 
-#> - Final Estimated Power: 0.825 
-#> - Confidence Interval: [0.793; 0.853]
+#> - Final Estimated Power: 0.833 
+#> - Confidence Interval: [0.801; 0.861]
 #> - Level of confidence: 95.0%
 #> - Based on 600 replications.
 #> 
@@ -575,15 +601,16 @@ summary(n_power_region)
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
 #> - The range of values explored: 200 to 857 
-#> - Time spent in the search: 26.87 secs 
+#> - Time spent in the search: 0.7316 secs 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
 #> 
 #> Call:
-#> power_curve(object = by_x_1, formula = power_model, start = power_curve_start, 
-#>     lower_bound = lower_bound, upper_bound = upper_bound, nls_args = nls_args, 
-#>     nls_control = nls_control, verbose = progress)
+#> power_curve(object = by_x_1, formula = power_curve_args$power_model, 
+#>     start = power_curve_args$start, lower_bound = power_curve_args$lower_bound, 
+#>     upper_bound = power_curve_args$upper_bound, nls_args = power_curve_args$nls_args, 
+#>     nls_control = power_curve_args$nls_control, verbose = progress)
 #> 
 #> Predictor: n (Sample Size)
 #> 
@@ -593,11 +620,11 @@ summary(n_power_region)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>   -2.121993     0.004671  
+#>   -2.097328     0.004591  
 #> 
-#> Degrees of Freedom: 4799 Total (i.e. Null);  4798 Residual
-#> Null Deviance:       6207 
-#> Residual Deviance: 5302  AIC: 5306
+#> Degrees of Freedom: 2999 Total (i.e. Null);  2998 Residual
+#> Null Deviance:       4040 
+#> Residual Deviance: 3340  AIC: 3344
 #> 
 #> - Detailed Results:
 #> 
@@ -606,12 +633,9 @@ summary(n_power_region)
 #>     n  est   p.v reject r.cilo r.cihi
 #> 1 200  NaN 1.000  0.187  0.158  0.220
 #> 2 400  NaN 1.000  0.492  0.452  0.532
-#> 3 529  NaN 1.000  0.598  0.559  0.637
-#> 4 629  NaN 1.000  0.727  0.690  0.761
-#> 5 715  NaN 1.000  0.750  0.714  0.783
-#> 6 739  NaN 1.000  0.772  0.736  0.803
-#> 7 796  NaN 1.000  0.825  0.793  0.853
-#> 8 857  NaN 1.000  0.862  0.832  0.887
+#> 3 629  NaN 1.000  0.722  0.684  0.756
+#> 4 727  NaN 1.000  0.763  0.728  0.796
+#> 5 857  NaN 1.000  0.833  0.801  0.861
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.

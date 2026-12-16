@@ -213,6 +213,14 @@ The population values can be shown by print this object:
 print(out,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -224,6 +232,7 @@ print(out,
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -290,7 +299,7 @@ print(out,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -300,6 +309,10 @@ print(out,
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 ```
@@ -423,6 +436,14 @@ This is the default printout:
 
 print(out)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -434,6 +455,7 @@ print(out)
 #> 
 #> m ~ x
 #> y ~ m + x
+#> 
 #> 
 #> ====== Population Values ======
 #> 
@@ -479,7 +501,7 @@ print(out)
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -489,6 +511,10 @@ print(out)
 #> 
 #> Model Test User Model:
 #>                                                       
+#>   Test statistic                                 0.000
+#>   Degrees of freedom                                 0
+#>                                                       
+#>   Browne's residual (NT model-based) test             
 #>   Test statistic                                 0.000
 #>   Degrees of freedom                                 0
 #> 
@@ -503,15 +529,13 @@ print(out)
 #> =============== <test_indirect: x->m->y> ===============
 #> 
 #> Mean(s) across replication:
-#>    est cilo cihi   sig pvalue       R   nlt0 alpha bz_39 bz_79 bz_119 bz_159
-#>  0.167  NaN  NaN 0.548  0.129 199.000 16.860 0.050 0.496 0.523  0.528  0.536
-#>  bz_199
-#>   0.540
+#>   test_label   est cilo cihi   sig pvalue       R   nlt0 alpha
+#> 1    x->m->y 0.167  NaN  NaN 0.546  0.129 199.000 16.520 0.050
 #> 
-#> - The value 'sig' is the rejection rate.
-#> - If the null hypothesis is false, this is the power.
-#> - Number of valid replications for rejection rate: 50 
-#> - Proportion of valid replications for rejection rate: 1.000
+#> - The column 'sig' shows the rejection rates.
+#> - If the null hypothesis is false, the rate is the power.
+#> - Number of valid replications for rejection rate(s): 50 
+#> - Proportion of valid replications for rejection rate(s): 1.000
 ```
 
 As shown above, the settings are correct. The columns after `R` (e.g.,
@@ -606,6 +630,11 @@ out_n
 #> power4mome::x_from_power(object = out, x = "n", target_power = 0.8, 
 #>     what = "point", goal = "ci_hit", final_nrep = 2000, final_R = 2000, 
 #>     seed = 1234, algorithm = "probabilistic_bisection")
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                                      Setting
 #> Predictor(x):                    Sample Size
@@ -616,16 +645,16 @@ out_n
 #> Level of confidence:                  95.00%
 #> Target Power:                          0.800
 #> 
-#> - Final Value of Sample Size (n): 103
+#> - Final Value of Sample Size (n): 101
 #> 
-#> - Final Estimated Power (CI): 0.814 [0.797, 0.831]
+#> - Final Estimated Power (CI): 0.799 [0.781, 0.816]
 #> 
 #> Call `summary()` for detailed results.
 ```
 
-The estimated sample size is 103. The estimated power based on
-simulation is 0.814, with its confidence interval equal to \[0.797,
-0.831\].
+The estimated sample size is 101. The estimated power based on
+simulation is 0.799, with its confidence interval equal to \[0.781,
+0.816\].
 
 To obtain a more detailed results for the search, we can use the
 [`summary()`](https://rdrr.io/r/base/summary.html) method:
@@ -649,10 +678,10 @@ summary(out_n)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 103
+#> - Final Value (Sample Size): 101
 #> 
-#> - Final Estimated Power: 0.814 
-#> - Confidence Interval: [0.797; 0.831]
+#> - Final Estimated Power: 0.799 
+#> - Confidence Interval: [0.781; 0.816]
 #> - Level of confidence: 95.0%
 #> - Based on 2000 replications.
 #> 
@@ -661,7 +690,7 @@ summary(out_n)
 #> - Algorithm: probabilistic_bisection 
 #> - Tolerance for 'close enough': Within 0.01525 of 0.800 
 #> - The range of values explored: 50 to 2000 
-#> - Time spent in the search: 2.176 mins 
+#> - Time spent in the search: 2.714 mins 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Linear Regression 
@@ -680,23 +709,23 @@ summary(out_n)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>   0.7952892    0.0001529  
+#>   0.7827128    0.0001617  
 #> 
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>      n   est   p.v nrep reject r.cilo r.cihi
-#> 1   50 0.167 1.000   50  0.548  0.404  0.670
-#> 2   50 0.145 1.000   51  0.451  0.323  0.586
-#> 3  103 0.153 1.000 2000  0.814  0.797  0.831
-#> 4  142 0.153 1.000   51  0.899  0.790  0.957
-#> 5  216 0.159 1.000   51  1.000  0.930  1.000
-#> 6  350 0.147 1.000   51  1.000  0.930  1.000
-#> 7  591 0.150 1.000   51  1.000  0.930  1.000
-#> 8 1025 0.152 1.000   51  1.000  0.930  1.000
-#> 9 2000 0.150 1.000   51  1.000  0.930  1.000
+#> 1   50 0.167 1.000   50  0.546  0.404  0.670
+#> 2   50 0.145 1.000   51  0.468  0.341  0.605
+#> 3  101 0.152 1.000 2000  0.799  0.781  0.816
+#> 4  142 0.159 1.000   51  0.952  0.868  0.989
+#> 5  216 0.156 1.000   51  0.988  0.897  0.997
+#> 6  350 0.149 1.000   51  1.000  0.930  1.000
+#> 7  591 0.146 1.000   51  1.000  0.930  1.000
+#> 8 1025 0.155 1.000   51  1.000  0.930  1.000
+#> 9 2000 0.149 1.000   51  1.000  0.930  1.000
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
