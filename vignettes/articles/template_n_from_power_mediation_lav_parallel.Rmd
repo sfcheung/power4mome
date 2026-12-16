@@ -1,6 +1,6 @@
 ---
 title: "Quick Template: Parallel Mediation with Latent Variables"
-date: "2026-03-10"
+date: "2026-12-16"
 output:
   html_document:
     fig.align: "center"
@@ -244,6 +244,14 @@ The results:
 print(out,
       data_long = TRUE)
 #> 
+#> ===================== Package Information =====================
+#> 
+#> Created by power4mome 0.3.0 
+#> Supporting packages:
+#> - lavaan 0.7.4 
+#> - manymome 0.3.8.3 
+#> - lmhelprs 0.4.5.9 
+#> 
 #> ====================== Model Information ======================
 #> 
 #> == Model on Factors/Variables ==
@@ -262,6 +270,7 @@ print(out,
 #> m2 =~ m21 + m22 + m23
 #> y =~ y1 + y2 + y3
 #> x =~ x1 + x2 + x3
+#> 
 #> ====== Population Values ======
 #> 
 #> Regressions:
@@ -379,7 +388,7 @@ print(out,
 #> 
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 33 iterations
+#> lavaan 0.7-4 ended normally after 33 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -392,6 +401,11 @@ print(out,
 #>   Test statistic                                54.181
 #>   Degrees of freedom                                60
 #>   P-value (Chi-square)                           0.687
+#>                                                       
+#>   Browne's residual (NT model-based) test             
+#>   Test statistic                                52.956
+#>   Degrees of freedom                                60
+#>   P-value (Chi-square)                           0.729
 #> 
 #> =========== <mc_out> ===========
 #> 
@@ -405,7 +419,7 @@ print(out,
 #> 
 #> Mean(s) across replication:
 #>           test_label  est cilo cihi pvalue   sig
-#> 1 x-...->y (All sig)  NaN  NaN  NaN  0.047 0.613
+#> 1 x-...->y (All sig)  NaN  NaN  NaN  0.047 0.617
 #> 
 #> - The column 'sig' shows the rejection rates.
 #> - If the null hypothesis is false, the rate is the power.
@@ -415,7 +429,7 @@ rejection_rates(out)
 #> [test]: test_indirects: x-...->y 
 #> [test_label]: x-...->y (All sig) 
 #>    est   p.v reject r.cilo r.cihi
-#> 1  NaN 1.000  0.613  0.574  0.651
+#> 1  NaN 1.000  0.617  0.577  0.655
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
@@ -500,6 +514,11 @@ The results:
 n_power_region
 #> Call:
 #> n_region_from_power(object = out, seed = 1357)
+#> Packages Version:
+#> - power4mome: 0.3.0
+#> - lavaan: 0.7.4
+#> - manymome: 0.3.8.3
+#> - lmhelprs: 0.4.5.9
 #> 
 #>                      Setting                                      
 #> Predictor(x)         Sample Size                                  
@@ -511,13 +530,13 @@ n_power_region
 #> Solution: 
 #> 
 #> Approximate region of sample sizes with power:
-#> - not significantly different from 0.800: 196 to 208
-#> - significantly lower than 0.800: 196
-#> - significantly higher than 0.800: 208
+#> - not significantly different from 0.800: 195 to 210
+#> - significantly lower than 0.800: 195
+#> - significantly higher than 0.800: 210
 #> 
 #> Confidence intervals of the estimated power:
-#> - for the lower bound (196): [0.754, 0.819]
-#> - for the upper bound (208): [0.805, 0.864]
+#> - for the lower bound (195): [0.743, 0.810]
+#> - for the upper bound (210): [0.798, 0.858]
 #> 
 #> Call `summary()` for detailed results.
 
@@ -536,16 +555,16 @@ plot(n_power_region)
 As shown above, approximately:
 
 - sample sizes lower than
-  196 have
+  195 have
   power significantly lower than .80, and
 
 - sample sizes higher than
-  208 have
+  210 have
   power significantly higher than .80.
 
 In other words, sample sizes between
-196 and
-208 have
+195 and
+210 have
 power not significantly different from
 .80.
 
@@ -574,10 +593,10 @@ summary(n_power_region)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 196
+#> - Final Value (Sample Size): 195
 #> 
-#> - Final Estimated Power: 0.788 
-#> - Confidence Interval: [0.754; 0.819]
+#> - Final Estimated Power: 0.778 
+#> - Confidence Interval: [0.743; 0.810]
 #> - Level of confidence: 95.0%
 #> - Based on 600 replications.
 #> 
@@ -585,8 +604,8 @@ summary(n_power_region)
 #> 
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
-#> - The range of values explored: 150 to 196 
-#> - Time spent in the search: 41.3 secs 
+#> - The range of values explored: 150 to 195 
+#> - Time spent in the search: 49.58 secs 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -604,19 +623,19 @@ summary(n_power_region)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -2.32201      0.01856  
+#>    -2.12643      0.01735  
 #> 
 #> Degrees of Freedom: 1199 Total (i.e. Null);  1198 Residual
-#> Null Deviance:	    1464 
-#> Residual Deviance: 1420 	AIC: 1424
+#> Null Deviance:	    1471 
+#> Residual Deviance: 1434 	AIC: 1438
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirects: x-...->y 
 #> [test_label]: x-...->y (All sig) 
 #>     n  est   p.v reject r.cilo r.cihi
-#> 1 150  NaN 1.000  0.613  0.574  0.651
-#> 2 196  NaN 1.000  0.788  0.754  0.819
+#> 1 150  NaN 1.000  0.617  0.577  0.655
+#> 2 195  NaN 1.000  0.778  0.743  0.810
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.
@@ -647,10 +666,10 @@ summary(n_power_region)
 #> 
 #> === Major Results ===
 #> 
-#> - Final Value (Sample Size): 208
+#> - Final Value (Sample Size): 210
 #> 
-#> - Final Estimated Power: 0.837 
-#> - Confidence Interval: [0.805; 0.864]
+#> - Final Estimated Power: 0.830 
+#> - Confidence Interval: [0.798; 0.858]
 #> - Level of confidence: 95.0%
 #> - Based on 600 replications.
 #> 
@@ -658,8 +677,8 @@ summary(n_power_region)
 #> 
 #> - Algorithm: bisection 
 #> - Tolerance for 'close enough': Within 0.02000 of 0.800 
-#> - The range of values explored: 150 to 208 
-#> - Time spent in the search: 43.43 secs 
+#> - The range of values explored: 150 to 210 
+#> - Time spent in the search: 48.78 secs 
 #> - The final crude model for the power-predictor relation:
 #> 
 #> Model Type: Logistic Regression 
@@ -677,20 +696,20 @@ summary(n_power_region)
 #> 
 #> Coefficients:
 #> (Intercept)            x  
-#>    -2.48795      0.01962  
+#>    -2.25104      0.01814  
 #> 
 #> Degrees of Freedom: 1799 Total (i.e. Null);  1798 Residual
-#> Null Deviance:	    2040 
-#> Residual Deviance: 1955 	AIC: 1959
+#> Null Deviance:	    2057 
+#> Residual Deviance: 1981 	AIC: 1985
 #> 
 #> - Detailed Results:
 #> 
 #> [test]: test_indirects: x-...->y 
 #> [test_label]: x-...->y (All sig) 
 #>     n  est   p.v reject r.cilo r.cihi
-#> 1 150  NaN 1.000  0.613  0.574  0.651
-#> 2 196  NaN 1.000  0.788  0.754  0.819
-#> 3 208  NaN 1.000  0.837  0.805  0.864
+#> 1 150  NaN 1.000  0.617  0.577  0.655
+#> 2 195  NaN 1.000  0.778  0.743  0.810
+#> 3 210  NaN 1.000  0.830  0.798  0.858
 #> Notes:
 #> - n: The sample size in a trial.
 #> - p.v: The proportion of valid replications.

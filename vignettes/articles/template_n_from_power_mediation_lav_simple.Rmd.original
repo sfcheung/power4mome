@@ -96,13 +96,13 @@ x =~ x1 + x2 + x3 + x4
 m =~ m1 + m2 + m3
 y =~ y1 + y2 + y3
 "
-fit0 <- sem(mod, do.fit = FALSE, fixed.x = FALSE)
+fit0 <- sem(mod, do.fit = FALSE, fixed.x = FALSE, bad_marker_crit = 0)
 set.seed(1234)
 onames <- lavNames(fit0)
 p <- length(onames)
 dat <- data.frame(MASS::mvrnorm(100, rep(0, p), diag(p)))
 colnames(dat) <- onames
-fit0 <- sem(mod, dat, do.fit = FALSE)
+fit0 <- sem(mod, dat, do.fit = FALSE, bad_marker_crit = 0)
 layout_m <- matrix(c(NA, "m", NA,
                      "x", NA, "y"), 2, 3, byrow = TRUE)
 p <- semPaths(fit0,
