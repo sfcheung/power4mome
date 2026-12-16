@@ -47,7 +47,7 @@ m ~ a*x
 y ~ b*m + cp*x
 "
 fit0 <- sem(mod, do.fit = FALSE, fixed.x = FALSE)
-set.seed(1234)
+set.seed(2345)
 dat <- data.frame(MASS::mvrnorm(100, rep(0, 3), diag(3)))
 colnames(dat) <- lavNames(fit0)
 fit0 <- sem(mod, dat, do.fit = FALSE, fixed.x = FALSE)
@@ -106,7 +106,7 @@ m ~ s*x
 y ~ l*m + m*x
 "
 fit0 <- sem(mod, do.fit = FALSE, fixed.x = FALSE)
-set.seed(1234)
+set.seed(2345)
 dat <- data.frame(MASS::mvrnorm(100, rep(0, 3), diag(3)))
 colnames(dat) <- lavNames(fit0)
 fit0 <- sem(mod, dat, do.fit = FALSE, fixed.x = FALSE)
@@ -155,7 +155,7 @@ out_power <- q_power_mediation_simple(
   nrep = 600,
   n = 80,
   R = 1000,
-  seed = 1234
+  seed = 2345
 )
 ```
 
@@ -206,7 +206,7 @@ out_n <- q_power_mediation_simple(
   R = 199,
   final_nrep = 2000,
   final_R = 2000,
-  seed = 1234,
+  seed = 2345,
   mode = "n"
 )
 ```
@@ -229,7 +229,7 @@ out_region <- q_power_mediation_simple(
   nrep = 600,
   n = 80,
   R = 1000,
-  seed = 1234,
+  seed = 2345,
   mode = "region"
 )
 ```

@@ -1,6 +1,6 @@
 ---
 title: "Sample Size Determination with Ordinal Variables: Latent Variable Models"
-date: "2026-03-17"
+date: "2026-12-16"
 output:
   html_document:
     fig.align: "center"
@@ -240,6 +240,8 @@ This is part of the output:
 ```
 #> ==== Descriptive Statistics ====
 #> 
+#> -- Processed Data --
+#> 
 #>    vars      n mean   sd  skew kurtosis se
 #> x1    1 120000  1.5 0.50  0.00    -2.00  0
 #> x2    2 120000  1.5 0.50 -0.01    -2.00  0
@@ -251,6 +253,20 @@ This is part of the output:
 #> y1    8 120000  1.5 0.50 -0.01    -2.00  0
 #> y2    9 120000  1.5 0.50  0.00    -2.00  0
 #> y3   10 120000  1.5 0.50  0.00    -2.00  0
+#> 
+#> -- Original Data (Before Being Processed) --
+#> 
+#>    vars      n mean sd  skew kurtosis se
+#> x1    1 120000 0.00  1 -0.01     0.02  0
+#> x2    2 120000 0.01  1 -0.01     0.00  0
+#> x3    3 120000 0.00  1  0.01    -0.03  0
+#> x4    4 120000 0.00  1 -0.01     0.00  0
+#> m1    5 120000 0.00  1  0.00    -0.01  0
+#> m2    6 120000 0.00  1  0.00    -0.02  0
+#> m3    7 120000 0.00  1 -0.01    -0.01  0
+#> y1    8 120000 0.00  1  0.00     0.00  0
+#> y2    9 120000 0.00  1 -0.01    -0.01  0
+#> y3   10 120000 0.00  1  0.00     0.01  0
 ```
 
 By default, values of 1, 2, ... will
@@ -263,13 +279,16 @@ to linear transformation of the variables,
 which is usually the case for most common
 tests.
 
-If there are variables with 10 or few
+If there are variables with 10 or fewer
 unique values, the response proportions
 are also printed:
 
 
 ```
 #> ===== Response Proportions =====
+#> 
+#> -- Processed Data --
+#> 
 #> 
 #> group: Single Group
 #>      1   2 miss
@@ -367,7 +386,7 @@ This is part of the output:
 ```
 #> ============ <fit> ============
 #> 
-#> lavaan 0.6-21 ended normally after 28 iterations
+#> lavaan 0.7-4 ended normally after 28 iterations
 #> 
 #>   Estimator                                       DWLS
 #>   Optimization method                           NLMINB
@@ -450,9 +469,9 @@ example can be found by `rejection_rates()`:
 ``` r
 rejection_rates(out)
 #> [test]: test_indirect: x->m->y 
-#> [test_label]: Test 
+#> [test_label]: x->m->y 
 #>     est   p.v reject r.cilo r.cihi
-#> 1 0.105 0.988  0.543  0.503  0.583
+#> 1 0.105 0.988  0.514  0.474  0.554
 #> Notes:
 #> - p.v: The proportion of valid replications.
 #> - est: The mean of the estimates in a test across replications.
