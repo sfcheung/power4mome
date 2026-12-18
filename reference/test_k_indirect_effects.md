@@ -344,8 +344,8 @@ print(test_ind,
 #> 
 #> Mean(s) across replication:
 #>     test_label   est   cilo  cihi pvalue   sig
-#> 1 x -> m1 -> y 0.026 -0.043 0.095  0.512 0.000
-#> 2 x -> m2 -> y 0.034 -0.083 0.146  0.400 0.200
+#> 1 x -> m1 -> y 0.026 -0.043 0.091  0.512 0.000
+#> 2 x -> m2 -> y 0.034 -0.078 0.160  0.396 0.200
 #> 
 #> - The column 'sig' shows the rejection rates.
 #> - If the null hypothesis is false, the rate is the power.

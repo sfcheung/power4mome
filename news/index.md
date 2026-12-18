@@ -2,6 +2,8 @@
 
 ## power4mome 0.3.0
 
+CRAN release: 2026-12-16
+
 ### New Features
 
 #### Population Model
